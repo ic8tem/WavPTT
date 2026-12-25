@@ -1,0 +1,144 @@
+# WavPTT - Eesti
+impossibile leggere %s	faili %s ei saa lugeda
+%s non è un file WAV valido	%s ei ole kehtiv WAV-fail
+%s: formato WAV non riconosciuto	%s: tundmatu WAV-vorming
+%s non contiene audio	%s ei sisalda heli
+formato WAV non gestito	WAV-vormingut ei toetata
+formato WAV non gestito (tipo %d, %d bit)	WAV-vormingut ei toetata (tüüp %d, %d bitti)
+audio vuoto	tühi heli
+impossibile creare la cartella WAV: %v	WAV-kausta ei saa luua: %v
+impossibile copiare %s nella cartella WAV	faili %s ei saa WAV-kausta kopeerida
+F%d: nessun file assegnato (usa il bottone File WAV...)	F%d: faili pole määratud (kasuta nuppu „WAV-failid...“)
+TX in corso - in coda: %d	TX käib - järjekorras: %d
+PTT %s %s attivo - attesa %d ms	PTT %s %s sees - ootan %d ms
+TX  F%d  %s   (%s %s)   in coda: %d	TX  F%d  %s   (%s %s)   järjekorras: %d
+TX - pausa %d ms, poi F%d	TX - paus %d ms, siis F%d
+Trasmissione interrotta (Esc) - PTT rilasciato	Saatmine katkestatud (Esc) - PTT vabastatud
+Pronto - PTT rilasciato	Valmis - PTT vabastatud
+WavPTT - riproduttore di messaggi WAV con PTT su porta seriale\nper Windows, Mac e Linux	WavPTT - WAV-teadete mängija, PTT jadapordi kaudu\nWindowsile, Macile ja Linuxile
+COME FUNZIONA	KUIDAS SEE TÖÖTAB
+Quando premi una memoria (bottoni F1...F8 o tasti F1...F8), il programma:	Kui vajutad mälu (nupud F1...F8 või klahvid F1...F8), siis programm:
+apre la porta scelta nel menu PTT (oppure si collega alla radio tramite TCI, vedi sotto);	avab menüüs PTT valitud pordi (või ühendub raadioga TCI kaudu, vt allpool);
+porta allo stato alto (attivo) la linea scelta, RTS oppure DTR; l'altra linea resta bassa;	seab valitud liini, RTS või DTR, kõrgeks (aktiivseks); teine liin jääb madalaks;
+attende il Ritardo (ms) impostato (da 0 a 300 ms);	ootab seatud aja Viivitus (ms) (0 kuni 300 ms);
+riproduce il file WAV della memoria sulla scheda audio TX MIXER;	mängib mälu WAV-faili helikaardil TX MIXER;
+a fine file abbassa la linea e chiude la porta.	langetab faili lõpus liini ja sulgeb pordi.
+TASTI	KLAHVID
+memoria, con la finestra di WavPTT attiva	mälu, kui WavPTT aken on aktiivne
+memoria, anche quando lavori in altri programmi (su Mac: Ctrl+Option+F1...F8)	mälu, ka siis, kui töötad teistes programmides (Macis: Ctrl+Option+F1...F8)
+interrompe la trasmissione e rilascia il PTT (con la finestra di WavPTT attiva)	katkestab saatmise ja vabastab PTT (kui WavPTT aken on aktiivne)
+Se all'avvio anche una sola combinazione Ctrl+Alt+F1...F8 e' gia' usata da un altro programma, compare un avviso rosso lampeggiante e tutti i comandi Ctrl+Alt restano disattivati fino alla chiusura.	Kui käivitamisel on kas või üks kombinatsioonidest Ctrl+Alt+F1...F8 juba teise programmi kasutuses, ilmub vilkuv punane hoiatus ja kõik Ctrl+Alt käsud jäävad sulgemiseni välja lülitatuks.
+Mac: i tasti globali richiedono il permesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilita'. Se i tasti F1...F8 comandano luminosita' e volume, premili insieme al tasto fn.	Mac: globaalsed klahvid vajavad luba: System Settings > Privacy & Security > Accessibility. Kui klahvid F1...F8 juhivad heledust ja helitugevust, vajuta neid koos klahviga fn.
+Linux: i tasti globali funzionano nelle sessioni X11 (non Wayland).	Linux: globaalsed klahvid töötavad X11-seanssides (mitte Waylandis).
+PIU' MEMORIE IN FILA	MITU MÄLU JÄRJEST
+Se premi altre memorie mentre una sta suonando, vengono messe in coda nell'ordine in cui le premi. Finita una, il programma attende 50 ms e fa partire la successiva, senza rilasciare il PTT. Il PTT si rilascia solo alla fine dell'ultima memoria in coda.	Kui vajutad ühe mängimise ajal teisi mälusid, pannakse need vajutamise järjekorras ootele. Kui üks lõpeb, ootab programm 50 ms ja käivitab järgmise PTT-d vabastamata. PTT vabastatakse alles järjekorra viimase mälu lõpus.
+ASSEGNARE I FILE WAV	WAV-FAILIDE MÄÄRAMINE
+Il bottone "File WAV..." apre la finestra delle memorie:	Nupp „WAV-failid...“ avab mälude akna:
+sceglie il file WAV per quella memoria	valib sellele mälule WAV-faili
+Play	Esita
+ascolto di prova sull'uscita audio predefinita del computer, senza attivare il PTT (con filtro, compressore e volume)	proovikuulamine arvuti vaikimisi heliväljundis, PTT-d sisse lülitamata (filtri, kompressori ja helitugevusega)
+Stop	Peata
+ferma l'ascolto di prova	peatab proovikuulamise
+Salva	Salvesta
+copia i file scelti nella sottocartella WAV, accanto al programma, e salva le memorie	kopeerib valitud failid programmi kõrval olevasse alamkausta WAV ja salvestab mälud
+Annulla	Tühista
+chiude senza salvare	sulgeb salvestamata
+AUDIO	HELI
+Windows: la scheda audio viene usata tramite il driver MME.	Windows: helikaarti kasutatakse MME-draiveri kaudu.
+La scheda viene impegnata sempre a 8000 campioni al secondo (16 bit). I file WAV con frequenza diversa vengono convertiti a 8000 Hz prima di partire; la conversione taglia le frequenze sopra circa 3,8 kHz.	Kaart avatakse alati sagedusega 8000 diskreeti sekundis (16 bitti). Teistsuguse sagedusega WAV-failid teisendatakse enne algust 8000 Hz peale; teisendus lõikab ära sagedused üle umbes 3,8 kHz.
+FILTRO (menu a tendina accanto al cursore del volume)	FILTER (rippmenüü helitugevuse liuguri kõrval)
+Nessun filtro	Filtrita
+audio senza filtro passa banda	heli ilma ribafiltrita
+passa banda per la SSB "normale"	ribafilter „tavalise“ SSB jaoks
+passa banda piu' stretto, voce piu' penetrante	kitsam ribafilter, läbitungivam hääl
+passa banda ancora piu' stretto, per segnali deboli	veel kitsam ribafilter, nõrkade signaalide jaoks
+I filtri sono Butterworth del 4 ordine su entrambi i lati.	Filtrid on mõlemal poolel 4. järku Butterworthi filtrid.
+COMPRESSORE (menu a tendina: off oppure da 3 a 13 dB, a scatti di 1 dB)	KOMPRESSOR (rippmenüü: väljas või 3 kuni 13 dB sammuga 1 dB)
+Con N dB scelti, i picchi piu' forti del messaggio vengono ridotti di N dB (rapporto 2:1, soglia 2N dB sotto il picco, attacco 5 ms, rilascio 150 ms) e poi si recuperano N dB: i picchi restano allo stesso livello, le parti deboli salgono fino a N dB.	Kui valitud on N dB, vähendatakse teate tugevaimaid tippe N dB võrra (suhe 2:1, lävi 2N dB allpool tippu, rakendumisaeg 5 ms, vabanemisaeg 150 ms) ja seejärel võetakse N dB tagasi: tipud jäävad samale tasemele, nõrgad osad tõusevad kuni N dB.
+SCHEMA DI LAVORAZIONE	TÖÖTLUSAHEL
+Conversione a 8000 Hz, compressore, filtro, amplificazione (VOLUME), limitazione dei picchi.	Teisendus 8000 Hz peale, kompressor, filter, võimendus (HELITUGEVUS), tippude piiramine.
+IMPOSTAZIONI	SEADED
+scheda audio di uscita verso il trasmettitore	väljundi helikaart saatja poole
+VOLUME	HELITUGEVUS
+livello del file WAV verso la scheda audio. Il cursore ha andamento logaritmico e a ogni avvio parte dal massimo: a sinistra (0) silenzio, poco dopo il livello originale, a destra il massimo (circa 1000 volte). Vale anche per il Play di prova. Il nuovo livello si applica dalla memoria successiva; se il segnale distorce (suono "rotto"), abbassalo.	WAV-faili tase helikaardi poole. Liugur on logaritmiline ja on igal käivitamisel maksimumis: vasakul (0) vaikus, veidi edasi algne tase, paremal maksimum (umbes 1000 korda). Kehtib ka proovikuulamisel. Uus tase kehtib järgmisest mälust alates; kui signaal on moonutatud („katkine“ heli), vähenda seda.
+Filtro	Filter
+passa banda sull'audio emesso	ribafilter edastataval helil
+Compressore	Kompressor
+compressione sull'audio emesso: off oppure 3...13 dB	edastatava heli kompressioon: väljas või 3...13 dB
+porta seriale che comanda il PTT (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)	PTT-d juhtiv jadaport (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)
+linea della porta usata per il PTT, oppure TCI	PTT jaoks kasutatav pordi liin või TCI
+Ritardo (ms)	Viivitus (ms)
+attesa tra PTT attivo e inizio dell'audio (0-300)	ooteaeg PTT sisselülitamise ja heli alguse vahel (0-300)
+I menu TX MIXER e PTT si aggiornano ogni volta che li apri, quindi un'interfaccia USB collegata dopo l'avvio compare nell'elenco.	Menüüsid TX MIXER ja PTT värskendatakse iga avamisega, nii et pärast käivitamist ühendatud USB-liides ilmub loendisse.
+Linux: per usare la porta seriale l'utente deve far parte del gruppo "dialout" (sudo usermod -aG dialout $USER, poi rientrare).	Linux: jadapordi kasutamiseks peab kasutaja kuuluma gruppi „dialout“ (sudo usermod -aG dialout $USER, seejärel logi uuesti sisse).
+PTT E AUDIO TRAMITE TCI (SunSDR / ExpertSDR e programmi compatibili)	PTT JA HELI TCI KAUDU (SunSDR / ExpertSDR ja ühilduvad programmid)
+Scegli TCI accanto a RTS e DTR: al posto della porta seriale compare l'indirizzo del server TCI, nella forma host:porta.	Vali RTS ja DTR kõrval TCI: jadapordi asemele ilmub TCI-serveri aadress kujul host:port.
+127.0.0.1:40001  (valore iniziale)	127.0.0.1:40001  (algväärtus)
+AetherSDR, Thetis e altri	AetherSDR, Thetis ja teised
+di solito porta 50001	tavaliselt port 50001
+Se la radio e' su un altro computer, scrivi il suo indirizzo di rete (per esempio 192.168.1.20:40001).	Kui raadio on teises arvutis, kirjuta selle võrguaadress (näiteks 192.168.1.20:40001).
+Con TCI il programma:	TCI korral programm:
+si collega alla radio e attiva la trasmissione con "trx" e sorgente audio TCI;	ühendub raadioga ja käivitab saatmise käsuga „trx“, heliallikaks TCI;
+attende il Ritardo (ms) mandando silenzio;	ootab aja Viivitus (ms), saates samal ajal vaikust;
+manda il file WAV alla radio attraverso il TCI, lavorato come sempre (8000 Hz, compressore, filtro, volume);	saadab WAV-faili TCI kaudu raadiosse, töödelduna nagu alati (8000 Hz, kompressor, filter, helitugevus);
+a fine audio rilascia la trasmissione e chiude il collegamento.	lõpetab heli lõpus saatmise ja sulgeb ühenduse.
+Con TCI la scheda audio TX MIXER non serve e resta disattivata. In ExpertSDR il TCI deve essere abilitato (Opzioni > TCI) e deve poter comandare la trasmissione. Se la radio non risponde, il motivo compare nella riga di stato e la trasmissione non parte.	TCI korral pole helikaarti TX MIXER vaja ja see jääb välja lülitatuks. ExpertSDR-is peab TCI olema lubatud (Options > TCI) ja tohtima saatmist juhtida. Kui raadio ei vasta, ilmub põhjus olekuribale ja saatmine ei alga.
+COLORI	VÄRVID
+Il menu Colori, accanto al bottone Help, sceglie lo schema: Chiaro, Notte, Nero, Blu, Viola, Verde. La scelta si applica subito ed e' salvata in WavPTT.ini.	Menüü Värvid nupu Abi kõrval valib värviskeemi: Hele, Öö, Must, Sinine, Lilla, Roheline. Valik rakendub kohe ja salvestatakse faili WavPTT.ini.
+LINGUA	KEEL
+Il menu Lingua, accanto al menu Colori, sceglie la lingua del programma e di questa guida. La scelta si applica subito ed e' salvata in WavPTT.ini.	Menüü Keel menüü Värvid kõrval valib programmi ja selle juhendi keele. Valik rakendub kohe ja salvestatakse faili WavPTT.ini.
+DOVE SONO I DATI	KUS ON ANDMED
+Tutto resta nella cartella del programma (su Mac: nella cartella che contiene WavPTT.app):	Kõik jääb programmi kausta (Macis: kausta, milles on WavPTT.app):
+impostazioni e memorie	seaded ja mälud
+copie dei file WAV assegnati	määratud WAV-failide koopiad
+Il programma non scrive nulla in AppData o nelle cartelle di sistema. La cartella deve essere scrivibile: su Mac conviene tenere WavPTT.app in una cartella propria (per esempio Documenti/WavPTT), non in Applicazioni.	Programm ei kirjuta midagi AppData ega süsteemi kaustadesse. Kaust peab olema kirjutatav: Macis on WavPTT.app kõige parem hoida omaette kaustas (näiteks Documents/WavPTT), mitte kaustas Applications.
+NOTE	MÄRKUSED
+Formati accettati: WAV PCM (8/16/24/32 bit) e float, mono o stereo.	Toetatud vormingud: WAV PCM (8/16/24/32 bitti) ja ujukoma, mono või stereo.
+Se la porta e' occupata da un altro programma, il PTT non si attiva e l'audio non parte: lo vedi scritto nella riga di stato.	Kui port on teise programmi kasutuses, siis PTT ei lülitu sisse ja heli ei alga: seda näed olekuribalt.
+comandi %s+F1..F8 non disponibili su questo computer %s: restano disattivati fino alla chiusura	käsud %s+F1..F8 pole selles arvutis saadaval %s: sulgemiseni välja lülitatud
+%s bloccati da un altro programma: comandi %s disattivati fino alla chiusura	%s on teise programmi kasutuses: käsud %s on sulgemiseni välja lülitatud
+sistema audio non disponibile: %v	helisüsteem pole saadaval: %v
+TX MIXER: scheda audio non trovata - controlla la scelta	TX MIXER: helikaarti ei leitud - kontrolli valikut
+sistema audio non disponibile	helisüsteem pole saadaval
+la scheda audio non si apre a %d Hz: %v	helikaarti ei saa avada sagedusel %d Hz: %v
+la scheda audio non parte: %v	helikaart ei käivitu: %v
+la scheda audio non risponde	helikaart ei vasta
+nessuna porta COM selezionata	COM-porti pole valitud
+impossibile aprire %s (occupata o inesistente)	porti %s ei saa avada (hõivatud või puudub)
+impossibile attivare la linea su %s	liini pordil %s ei saa sisse lülitada
+messaggi WAV con PTT	WAV-teated koos PTT-ga
+Impossibile salvare WavPTT.ini nella cartella del programma: %v	Faili WavPTT.ini ei saa programmi kausta salvestada: %v
+(scegli)	(vali)
+%s (non presente)	%s (puudub)
+Compressore off	Kompressor väljas
+Compressore %d dB	Kompressor %d dB
+File WAV...	WAV-failid...
+Lingua	Keel
+Colori	Värvid
+Help	Abi
+Pronto - F1..F8 (%s+F1..F8 da altri programmi), Esc interrompe	Valmis - F1..F8 (%s+F1..F8 teistest programmidest), Esc katkestab
+Memorie WAV (F1 - F8)	WAV-mälud (F1 - F8)
+Memorie salvate (file copiati nella cartella WAV)	Mälud salvestatud (failid kopeeritud WAV-kausta)
+Errore	Viga
+Scegli il file WAV per F%d	Vali WAV-fail mälule F%d
+File WAV	WAV-failid
+F%d: nessun file	F%d: faili pole
+Ascolto F%d: %s	Kuulan F%d: %s
+Chiudi	Sulge
+Pronto - F1..F8 con la finestra attiva, Esc interrompe	Valmis - F1..F8 aktiivse akna korral, Esc katkestab
+TCI: impossibile collegarsi a %s (ExpertSDR acceso e TCI abilitato?)	TCI: ühendus aadressiga %s ebaõnnestus (kas ExpertSDR töötab ja TCI on lubatud?)
+TCI: collegamento chiuso	TCI: ühendus suletud
+TCI: invio non riuscito: %v	TCI: saatmine ebaõnnestus: %v
+TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)	TCI: raadio ei küsi heli (ExpertSDR-is peab TCI tohtima saata)
+TCI: la radio ha smesso di chiedere l'audio	TCI: raadio lõpetas heli küsimise
+TCI: collegamento interrotto	TCI: ühendus katkes
+Chiaro	Hele
+Notte	Öö
+Nero	Must
+Blu	Sinine
+Viola	Lilla
+Verde	Roheline
+Play: ascolto sull'uscita audio predefinita, senza PTT.	Esita: kuulamine vaikimisi heliväljundis, ilma PTT-ta.
+(concedi a WavPTT l'accesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilità)	(luba WavPTT juurdepääs: System Settings > Privacy & Security > Accessibility)
+(servono una sessione X11 e nessun altro programma che li usi)	(vaja on X11-seanssi ja ükski teine programm ei tohi neid kasutada)
+(bloccati da un altro programma)	(teise programmi kasutuses)

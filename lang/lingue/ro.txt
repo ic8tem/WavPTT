@@ -1,0 +1,144 @@
+# WavPTT - Română
+impossibile leggere %s	nu se poate citi %s
+%s non è un file WAV valido	%s nu este un fișier WAV valid
+%s: formato WAV non riconosciuto	%s: format WAV nerecunoscut
+%s non contiene audio	%s nu conține sunet
+formato WAV non gestito	format WAV neacceptat
+formato WAV non gestito (tipo %d, %d bit)	format WAV neacceptat (tip %d, %d biți)
+audio vuoto	sunet gol
+impossibile creare la cartella WAV: %v	nu se poate crea dosarul WAV: %v
+impossibile copiare %s nella cartella WAV	nu se poate copia %s în dosarul WAV
+F%d: nessun file assegnato (usa il bottone File WAV...)	F%d: niciun fișier atribuit (folosiți butonul „Fișiere WAV...”)
+TX in corso - in coda: %d	TX în curs - în coadă: %d
+PTT %s %s attivo - attesa %d ms	PTT %s %s activ - așteptare %d ms
+TX  F%d  %s   (%s %s)   in coda: %d	TX  F%d  %s   (%s %s)   în coadă: %d
+TX - pausa %d ms, poi F%d	TX - pauză %d ms, apoi F%d
+Trasmissione interrotta (Esc) - PTT rilasciato	Emisie întreruptă (Esc) - PTT eliberat
+Pronto - PTT rilasciato	Pregătit - PTT eliberat
+WavPTT - riproduttore di messaggi WAV con PTT su porta seriale\nper Windows, Mac e Linux	WavPTT - redare de mesaje WAV cu PTT pe port serial\npentru Windows, Mac și Linux
+COME FUNZIONA	CUM FUNCȚIONEAZĂ
+Quando premi una memoria (bottoni F1...F8 o tasti F1...F8), il programma:	Când apăsați o memorie (butoanele F1...F8 sau tastele F1...F8), programul:
+apre la porta scelta nel menu PTT (oppure si collega alla radio tramite TCI, vedi sotto);	deschide portul ales în meniul PTT (sau se conectează la stație prin TCI, vezi mai jos);
+porta allo stato alto (attivo) la linea scelta, RTS oppure DTR; l'altra linea resta bassa;	pune în starea înaltă (activă) linia aleasă, RTS sau DTR; cealaltă linie rămâne joasă;
+attende il Ritardo (ms) impostato (da 0 a 300 ms);	așteaptă valoarea Întârziere (ms) setată (de la 0 la 300 ms);
+riproduce il file WAV della memoria sulla scheda audio TX MIXER;	redă fișierul WAV al memoriei pe placa de sunet TX MIXER;
+a fine file abbassa la linea e chiude la porta.	la sfârșitul fișierului coboară linia și închide portul.
+TASTI	TASTE
+memoria, con la finestra di WavPTT attiva	memorie, cu fereastra WavPTT activă
+memoria, anche quando lavori in altri programmi (su Mac: Ctrl+Option+F1...F8)	memorie, și când lucrați în alte programe (pe Mac: Ctrl+Option+F1...F8)
+interrompe la trasmissione e rilascia il PTT (con la finestra di WavPTT attiva)	întrerupe emisia și eliberează PTT-ul (cu fereastra WavPTT activă)
+Se all'avvio anche una sola combinazione Ctrl+Alt+F1...F8 e' gia' usata da un altro programma, compare un avviso rosso lampeggiante e tutti i comandi Ctrl+Alt restano disattivati fino alla chiusura.	Dacă la pornire fie și o singură combinație Ctrl+Alt+F1...F8 este deja folosită de alt program, apare un avertisment roșu intermitent și toate comenzile Ctrl+Alt rămân dezactivate până la închidere.
+Mac: i tasti globali richiedono il permesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilita'. Se i tasti F1...F8 comandano luminosita' e volume, premili insieme al tasto fn.	Mac: tastele globale au nevoie de permisiune în Configurări sistem > Intimitate și securitate > Accesibilitate. Dacă tastele F1...F8 comandă luminozitatea și volumul, apăsați-le împreună cu tasta fn.
+Linux: i tasti globali funzionano nelle sessioni X11 (non Wayland).	Linux: tastele globale funcționează în sesiunile X11 (nu Wayland).
+PIU' MEMORIE IN FILA	MAI MULTE MEMORII LA RÂND
+Se premi altre memorie mentre una sta suonando, vengono messe in coda nell'ordine in cui le premi. Finita una, il programma attende 50 ms e fa partire la successiva, senza rilasciare il PTT. Il PTT si rilascia solo alla fine dell'ultima memoria in coda.	Dacă apăsați alte memorii în timp ce una este redată, ele intră în coadă în ordinea în care le apăsați. După ce una se termină, programul așteaptă 50 ms și o pornește pe următoarea fără să elibereze PTT-ul. PTT-ul se eliberează doar la sfârșitul ultimei memorii din coadă.
+ASSEGNARE I FILE WAV	ATRIBUIREA FIȘIERELOR WAV
+Il bottone "File WAV..." apre la finestra delle memorie:	Butonul „Fișiere WAV...” deschide fereastra memoriilor:
+sceglie il file WAV per quella memoria	alege fișierul WAV pentru acea memorie
+Play	Redare
+ascolto di prova sull'uscita audio predefinita del computer, senza attivare il PTT (con filtro, compressore e volume)	ascultare de probă la ieșirea audio implicită a calculatorului, fără a activa PTT-ul (cu filtru, compresor și volum)
+Stop	Oprire
+ferma l'ascolto di prova	oprește ascultarea de probă
+Salva	Salvează
+copia i file scelti nella sottocartella WAV, accanto al programma, e salva le memorie	copiază fișierele alese în subdosarul WAV, lângă program, și salvează memoriile
+Annulla	Anulează
+chiude senza salvare	închide fără a salva
+AUDIO	SUNET
+Windows: la scheda audio viene usata tramite il driver MME.	Windows: placa de sunet este folosită prin driverul MME.
+La scheda viene impegnata sempre a 8000 campioni al secondo (16 bit). I file WAV con frequenza diversa vengono convertiti a 8000 Hz prima di partire; la conversione taglia le frequenze sopra circa 3,8 kHz.	Placa este deschisă întotdeauna la 8000 de eșantioane pe secundă (16 biți). Fișierele WAV cu altă frecvență sunt convertite la 8000 Hz înainte de pornire; conversia taie frecvențele peste aproximativ 3,8 kHz.
+FILTRO (menu a tendina accanto al cursore del volume)	FILTRU (meniu derulant lângă cursorul de volum)
+Nessun filtro	Fără filtru
+audio senza filtro passa banda	sunet fără filtru trece-bandă
+passa banda per la SSB "normale"	trece-bandă pentru SSB „normal”
+passa banda piu' stretto, voce piu' penetrante	trece-bandă mai îngust, voce mai pătrunzătoare
+passa banda ancora piu' stretto, per segnali deboli	trece-bandă și mai îngust, pentru semnale slabe
+I filtri sono Butterworth del 4 ordine su entrambi i lati.	Filtrele sunt Butterworth de ordinul 4 pe ambele părți.
+COMPRESSORE (menu a tendina: off oppure da 3 a 13 dB, a scatti di 1 dB)	COMPRESOR (meniu derulant: oprit sau de la 3 la 13 dB, în pași de 1 dB)
+Con N dB scelti, i picchi piu' forti del messaggio vengono ridotti di N dB (rapporto 2:1, soglia 2N dB sotto il picco, attacco 5 ms, rilascio 150 ms) e poi si recuperano N dB: i picchi restano allo stesso livello, le parti deboli salgono fino a N dB.	Cu N dB aleși, vârfurile cele mai puternice ale mesajului sunt reduse cu N dB (raport 2:1, prag cu 2N dB sub vârf, atac 5 ms, revenire 150 ms), apoi se recuperează N dB: vârfurile rămân la același nivel, iar părțile slabe cresc cu până la N dB.
+SCHEMA DI LAVORAZIONE	LANȚUL DE PRELUCRARE
+Conversione a 8000 Hz, compressore, filtro, amplificazione (VOLUME), limitazione dei picchi.	Conversie la 8000 Hz, compresor, filtru, amplificare (VOLUM), limitarea vârfurilor.
+IMPOSTAZIONI	SETĂRI
+scheda audio di uscita verso il trasmettitore	placa de sunet de ieșire spre emițător
+VOLUME	VOLUM
+livello del file WAV verso la scheda audio. Il cursore ha andamento logaritmico e a ogni avvio parte dal massimo: a sinistra (0) silenzio, poco dopo il livello originale, a destra il massimo (circa 1000 volte). Vale anche per il Play di prova. Il nuovo livello si applica dalla memoria successiva; se il segnale distorce (suono "rotto"), abbassalo.	nivelul fișierului WAV spre placa de sunet. Cursorul este logaritmic și pornește de la maxim la fiecare lansare: la stânga (0) liniște, puțin după aceea nivelul original, la dreapta maximul (de circa 1000 de ori). Este valabil și pentru ascultarea de probă. Noul nivel se aplică de la memoria următoare; dacă semnalul este distorsionat (sunet „spart”), micșorați-l.
+Filtro	Filtru
+passa banda sull'audio emesso	trece-bandă pe sunetul emis
+Compressore	Compresor
+compressione sull'audio emesso: off oppure 3...13 dB	compresia sunetului emis: oprită sau 3...13 dB
+porta seriale che comanda il PTT (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)	portul serial care comandă PTT-ul (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)
+linea della porta usata per il PTT, oppure TCI	linia portului folosită pentru PTT, sau TCI
+Ritardo (ms)	Întârziere (ms)
+attesa tra PTT attivo e inizio dell'audio (0-300)	așteptarea dintre PTT activ și începutul sunetului (0-300)
+I menu TX MIXER e PTT si aggiornano ogni volta che li apri, quindi un'interfaccia USB collegata dopo l'avvio compare nell'elenco.	Meniurile TX MIXER și PTT se actualizează de fiecare dată când le deschideți, deci o interfață USB conectată după pornire apare în listă.
+Linux: per usare la porta seriale l'utente deve far parte del gruppo "dialout" (sudo usermod -aG dialout $USER, poi rientrare).	Linux: pentru a folosi portul serial, utilizatorul trebuie să facă parte din grupul „dialout” (sudo usermod -aG dialout $USER, apoi autentificați-vă din nou).
+PTT E AUDIO TRAMITE TCI (SunSDR / ExpertSDR e programmi compatibili)	PTT ȘI SUNET PRIN TCI (SunSDR / ExpertSDR și programe compatibile)
+Scegli TCI accanto a RTS e DTR: al posto della porta seriale compare l'indirizzo del server TCI, nella forma host:porta.	Alegeți TCI lângă RTS și DTR: în locul portului serial apare adresa serverului TCI, sub forma gazdă:port.
+127.0.0.1:40001  (valore iniziale)	127.0.0.1:40001  (valoare inițială)
+AetherSDR, Thetis e altri	AetherSDR, Thetis și altele
+di solito porta 50001	de obicei portul 50001
+Se la radio e' su un altro computer, scrivi il suo indirizzo di rete (per esempio 192.168.1.20:40001).	Dacă stația este la alt calculator, scrieți adresa lui de rețea (de exemplu 192.168.1.20:40001).
+Con TCI il programma:	Cu TCI programul:
+si collega alla radio e attiva la trasmissione con "trx" e sorgente audio TCI;	se conectează la stație și activează emisia cu „trx” și sursa audio TCI;
+attende il Ritardo (ms) mandando silenzio;	așteaptă valoarea Întârziere (ms) trimițând liniște;
+manda il file WAV alla radio attraverso il TCI, lavorato come sempre (8000 Hz, compressore, filtro, volume);	trimite fișierul WAV la stație prin TCI, prelucrat ca întotdeauna (8000 Hz, compresor, filtru, volum);
+a fine audio rilascia la trasmissione e chiude il collegamento.	la sfârșitul sunetului oprește emisia și închide conexiunea.
+Con TCI la scheda audio TX MIXER non serve e resta disattivata. In ExpertSDR il TCI deve essere abilitato (Opzioni > TCI) e deve poter comandare la trasmissione. Se la radio non risponde, il motivo compare nella riga di stato e la trasmissione non parte.	Cu TCI placa de sunet TX MIXER nu este necesară și rămâne dezactivată. În ExpertSDR, TCI trebuie să fie activat (Opțiuni > TCI) și să poată comanda emisia. Dacă stația nu răspunde, motivul apare în linia de stare și emisia nu pornește.
+COLORI	CULORI
+Il menu Colori, accanto al bottone Help, sceglie lo schema: Chiaro, Notte, Nero, Blu, Viola, Verde. La scelta si applica subito ed e' salvata in WavPTT.ini.	Meniul Culori, lângă butonul Ajutor, alege schema: Deschis, Noapte, Negru, Albastru, Violet, Verde. Alegerea se aplică imediat și este salvată în WavPTT.ini.
+LINGUA	LIMBĂ
+Il menu Lingua, accanto al menu Colori, sceglie la lingua del programma e di questa guida. La scelta si applica subito ed e' salvata in WavPTT.ini.	Meniul Limbă, lângă meniul Culori, alege limba programului și a acestui ghid. Alegerea se aplică imediat și este salvată în WavPTT.ini.
+DOVE SONO I DATI	UNDE SUNT DATELE
+Tutto resta nella cartella del programma (su Mac: nella cartella che contiene WavPTT.app):	Totul rămâne în dosarul programului (pe Mac: în dosarul care conține WavPTT.app):
+impostazioni e memorie	setări și memorii
+copie dei file WAV assegnati	copii ale fișierelor WAV atribuite
+Il programma non scrive nulla in AppData o nelle cartelle di sistema. La cartella deve essere scrivibile: su Mac conviene tenere WavPTT.app in una cartella propria (per esempio Documenti/WavPTT), non in Applicazioni.	Programul nu scrie nimic în AppData sau în dosarele de sistem. Dosarul trebuie să permită scrierea: pe Mac este mai bine să țineți WavPTT.app într-un dosar propriu (de exemplu Documente/WavPTT), nu în Aplicații.
+NOTE	NOTE
+Formati accettati: WAV PCM (8/16/24/32 bit) e float, mono o stereo.	Formate acceptate: WAV PCM (8/16/24/32 biți) și float, mono sau stereo.
+Se la porta e' occupata da un altro programma, il PTT non si attiva e l'audio non parte: lo vedi scritto nella riga di stato.	Dacă portul este ocupat de alt program, PTT-ul nu se activează și sunetul nu pornește: acest lucru este scris în linia de stare.
+comandi %s+F1..F8 non disponibili su questo computer %s: restano disattivati fino alla chiusura	comenzile %s+F1..F8 nu sunt disponibile pe acest calculator %s: dezactivate până la închidere
+%s bloccati da un altro programma: comandi %s disattivati fino alla chiusura	%s folosite de alt program: comenzile %s dezactivate până la închidere
+sistema audio non disponibile: %v	sistemul audio nu este disponibil: %v
+TX MIXER: scheda audio non trovata - controlla la scelta	TX MIXER: placa de sunet nu a fost găsită - verificați alegerea
+sistema audio non disponibile	sistemul audio nu este disponibil
+la scheda audio non si apre a %d Hz: %v	placa de sunet nu se deschide la %d Hz: %v
+la scheda audio non parte: %v	placa de sunet nu pornește: %v
+la scheda audio non risponde	placa de sunet nu răspunde
+nessuna porta COM selezionata	niciun port COM selectat
+impossibile aprire %s (occupata o inesistente)	nu se poate deschide %s (ocupat sau inexistent)
+impossibile attivare la linea su %s	nu se poate activa linia pe %s
+messaggi WAV con PTT	mesaje WAV cu PTT
+Impossibile salvare WavPTT.ini nella cartella del programma: %v	WavPTT.ini nu poate fi salvat în dosarul programului: %v
+(scegli)	(alegeți)
+%s (non presente)	%s (absent)
+Compressore off	Compresor oprit
+Compressore %d dB	Compresor %d dB
+File WAV...	Fișiere WAV...
+Lingua	Limbă
+Colori	Culori
+Help	Ajutor
+Pronto - F1..F8 (%s+F1..F8 da altri programmi), Esc interrompe	Pregătit - F1..F8 (%s+F1..F8 din alte programe), Esc întrerupe
+Memorie WAV (F1 - F8)	Memorii WAV (F1 - F8)
+Memorie salvate (file copiati nella cartella WAV)	Memorii salvate (fișiere copiate în dosarul WAV)
+Errore	Eroare
+Scegli il file WAV per F%d	Alegeți fișierul WAV pentru F%d
+File WAV	Fișiere WAV
+F%d: nessun file	F%d: niciun fișier
+Ascolto F%d: %s	Ascultare F%d: %s
+Chiudi	Închide
+Pronto - F1..F8 con la finestra attiva, Esc interrompe	Pregătit - F1..F8 cu fereastra activă, Esc întrerupe
+TCI: impossibile collegarsi a %s (ExpertSDR acceso e TCI abilitato?)	TCI: conectarea la %s este imposibilă (ExpertSDR pornit și TCI activat?)
+TCI: collegamento chiuso	TCI: conexiune închisă
+TCI: invio non riuscito: %v	TCI: trimitere nereușită: %v
+TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)	TCI: stația nu cere sunetul (în ExpertSDR, TCI trebuie să poată emite)
+TCI: la radio ha smesso di chiedere l'audio	TCI: stația a încetat să ceară sunetul
+TCI: collegamento interrotto	TCI: conexiune întreruptă
+Chiaro	Deschis
+Notte	Noapte
+Nero	Negru
+Blu	Albastru
+Viola	Violet
+Verde	Verde
+Play: ascolto sull'uscita audio predefinita, senza PTT.	Redare: ascultare la ieșirea audio implicită, fără PTT.
+(concedi a WavPTT l'accesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilità)	(permiteți accesul WavPTT în Configurări sistem > Intimitate și securitate > Accesibilitate)
+(servono una sessione X11 e nessun altro programma che li usi)	(este nevoie de o sesiune X11 și de niciun alt program care să le folosească)
+(bloccati da un altro programma)	(folosite de alt program)

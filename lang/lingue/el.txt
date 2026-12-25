@@ -1,0 +1,144 @@
+# WavPTT - Ελληνικά
+impossibile leggere %s	αδύνατη η ανάγνωση του %s
+%s non è un file WAV valido	το %s δεν είναι έγκυρο αρχείο WAV
+%s: formato WAV non riconosciuto	%s: μη αναγνωρίσιμη μορφή WAV
+%s non contiene audio	το %s δεν περιέχει ήχο
+formato WAV non gestito	μη υποστηριζόμενη μορφή WAV
+formato WAV non gestito (tipo %d, %d bit)	μη υποστηριζόμενη μορφή WAV (τύπος %d, %d bit)
+audio vuoto	κενός ήχος
+impossibile creare la cartella WAV: %v	αδύνατη η δημιουργία του φακέλου WAV: %v
+impossibile copiare %s nella cartella WAV	αδύνατη η αντιγραφή του %s στον φάκελο WAV
+F%d: nessun file assegnato (usa il bottone File WAV...)	F%d: δεν έχει οριστεί αρχείο (χρησιμοποιήστε το κουμπί «Αρχεία WAV...»)
+TX in corso - in coda: %d	TX σε εξέλιξη - σε αναμονή: %d
+PTT %s %s attivo - attesa %d ms	PTT %s %s ενεργό - αναμονή %d ms
+TX  F%d  %s   (%s %s)   in coda: %d	TX  F%d  %s   (%s %s)   σε αναμονή: %d
+TX - pausa %d ms, poi F%d	TX - παύση %d ms, μετά F%d
+Trasmissione interrotta (Esc) - PTT rilasciato	Η εκπομπή διακόπηκε (Esc) - PTT ελεύθερο
+Pronto - PTT rilasciato	Έτοιμο - PTT ελεύθερο
+WavPTT - riproduttore di messaggi WAV con PTT su porta seriale\nper Windows, Mac e Linux	WavPTT - αναπαραγωγή μηνυμάτων WAV με PTT μέσω σειριακής θύρας\nγια Windows, Mac και Linux
+COME FUNZIONA	ΠΩΣ ΛΕΙΤΟΥΡΓΕΙ
+Quando premi una memoria (bottoni F1...F8 o tasti F1...F8), il programma:	Όταν πατάτε μια μνήμη (κουμπιά F1...F8 ή πλήκτρα F1...F8), το πρόγραμμα:
+apre la porta scelta nel menu PTT (oppure si collega alla radio tramite TCI, vedi sotto);	ανοίγει τη θύρα που επιλέχθηκε στο μενού PTT (ή συνδέεται με τον πομποδέκτη μέσω TCI, δείτε παρακάτω),
+porta allo stato alto (attivo) la linea scelta, RTS oppure DTR; l'altra linea resta bassa;	θέτει σε υψηλή (ενεργή) στάθμη την επιλεγμένη γραμμή, RTS ή DTR· η άλλη γραμμή μένει χαμηλή,
+attende il Ritardo (ms) impostato (da 0 a 300 ms);	περιμένει την Καθυστέρηση (ms) που ορίσατε (από 0 έως 300 ms),
+riproduce il file WAV della memoria sulla scheda audio TX MIXER;	αναπαράγει το αρχείο WAV της μνήμης στην κάρτα ήχου TX MIXER,
+a fine file abbassa la linea e chiude la porta.	στο τέλος του αρχείου κατεβάζει τη γραμμή και κλείνει τη θύρα.
+TASTI	ΠΛΗΚΤΡΑ
+memoria, con la finestra di WavPTT attiva	μνήμη, με ενεργό το παράθυρο του WavPTT
+memoria, anche quando lavori in altri programmi (su Mac: Ctrl+Option+F1...F8)	μνήμη, ακόμη και όταν εργάζεστε σε άλλα προγράμματα (σε Mac: Ctrl+Option+F1...F8)
+interrompe la trasmissione e rilascia il PTT (con la finestra di WavPTT attiva)	διακόπτει την εκπομπή και ελευθερώνει το PTT (με ενεργό το παράθυρο του WavPTT)
+Se all'avvio anche una sola combinazione Ctrl+Alt+F1...F8 e' gia' usata da un altro programma, compare un avviso rosso lampeggiante e tutti i comandi Ctrl+Alt restano disattivati fino alla chiusura.	Αν κατά την εκκίνηση έστω και ένας συνδυασμός Ctrl+Alt+F1...F8 χρησιμοποιείται ήδη από άλλο πρόγραμμα, εμφανίζεται μια κόκκινη προειδοποίηση που αναβοσβήνει και όλες οι εντολές Ctrl+Alt μένουν απενεργοποιημένες μέχρι το κλείσιμο.
+Mac: i tasti globali richiedono il permesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilita'. Se i tasti F1...F8 comandano luminosita' e volume, premili insieme al tasto fn.	Mac: τα καθολικά πλήκτρα χρειάζονται άδεια στις Ρυθμίσεις συστήματος > Απόρρητο και ασφάλεια > Προσβασιμότητα. Αν τα πλήκτρα F1...F8 ελέγχουν τη φωτεινότητα και την ένταση, πατήστε τα μαζί με το πλήκτρο fn.
+Linux: i tasti globali funzionano nelle sessioni X11 (non Wayland).	Linux: τα καθολικά πλήκτρα λειτουργούν σε συνεδρίες X11 (όχι Wayland).
+PIU' MEMORIE IN FILA	ΠΟΛΛΕΣ ΜΝΗΜΕΣ ΣΤΗ ΣΕΙΡΑ
+Se premi altre memorie mentre una sta suonando, vengono messe in coda nell'ordine in cui le premi. Finita una, il programma attende 50 ms e fa partire la successiva, senza rilasciare il PTT. Il PTT si rilascia solo alla fine dell'ultima memoria in coda.	Αν πατήσετε άλλες μνήμες ενώ παίζει μία, μπαίνουν σε αναμονή με τη σειρά που τις πατάτε. Όταν τελειώσει η μία, το πρόγραμμα περιμένει 50 ms και ξεκινά την επόμενη χωρίς να ελευθερώσει το PTT. Το PTT ελευθερώνεται μόνο στο τέλος της τελευταίας μνήμης σε αναμονή.
+ASSEGNARE I FILE WAV	ΟΡΙΣΜΟΣ ΤΩΝ ΑΡΧΕΙΩΝ WAV
+Il bottone "File WAV..." apre la finestra delle memorie:	Το κουμπί «Αρχεία WAV...» ανοίγει το παράθυρο των μνημών:
+sceglie il file WAV per quella memoria	επιλέγει το αρχείο WAV για εκείνη τη μνήμη
+Play	Αναπαραγωγή
+ascolto di prova sull'uscita audio predefinita del computer, senza attivare il PTT (con filtro, compressore e volume)	δοκιμαστική ακρόαση στην προεπιλεγμένη έξοδο ήχου του υπολογιστή, χωρίς ενεργοποίηση του PTT (με φίλτρο, συμπιεστή και ένταση)
+Stop	Διακοπή
+ferma l'ascolto di prova	σταματά τη δοκιμαστική ακρόαση
+Salva	Αποθήκευση
+copia i file scelti nella sottocartella WAV, accanto al programma, e salva le memorie	αντιγράφει τα επιλεγμένα αρχεία στον υποφάκελο WAV, δίπλα στο πρόγραμμα, και αποθηκεύει τις μνήμες
+Annulla	Άκυρο
+chiude senza salvare	κλείνει χωρίς αποθήκευση
+AUDIO	ΗΧΟΣ
+Windows: la scheda audio viene usata tramite il driver MME.	Windows: η κάρτα ήχου χρησιμοποιείται μέσω του οδηγού MME.
+La scheda viene impegnata sempre a 8000 campioni al secondo (16 bit). I file WAV con frequenza diversa vengono convertiti a 8000 Hz prima di partire; la conversione taglia le frequenze sopra circa 3,8 kHz.	Η κάρτα ανοίγει πάντα στα 8000 δείγματα ανά δευτερόλεπτο (16 bit). Τα αρχεία WAV με διαφορετική συχνότητα μετατρέπονται σε 8000 Hz πριν ξεκινήσουν· η μετατροπή κόβει τις συχνότητες πάνω από περίπου 3,8 kHz.
+FILTRO (menu a tendina accanto al cursore del volume)	ΦΙΛΤΡΟ (αναπτυσσόμενο μενού δίπλα στο ρυθμιστικό έντασης)
+Nessun filtro	Χωρίς φίλτρο
+audio senza filtro passa banda	ήχος χωρίς ζωνοπερατό φίλτρο
+passa banda per la SSB "normale"	ζωνοπερατό για το «κανονικό» SSB
+passa banda piu' stretto, voce piu' penetrante	στενότερο ζωνοπερατό, πιο διεισδυτική φωνή
+passa banda ancora piu' stretto, per segnali deboli	ακόμη στενότερο ζωνοπερατό, για ασθενή σήματα
+I filtri sono Butterworth del 4 ordine su entrambi i lati.	Τα φίλτρα είναι Butterworth 4ης τάξης και στις δύο πλευρές.
+COMPRESSORE (menu a tendina: off oppure da 3 a 13 dB, a scatti di 1 dB)	ΣΥΜΠΙΕΣΤΗΣ (αναπτυσσόμενο μενού: ανενεργός ή από 3 έως 13 dB, σε βήματα του 1 dB)
+Con N dB scelti, i picchi piu' forti del messaggio vengono ridotti di N dB (rapporto 2:1, soglia 2N dB sotto il picco, attacco 5 ms, rilascio 150 ms) e poi si recuperano N dB: i picchi restano allo stesso livello, le parti deboli salgono fino a N dB.	Με N dB επιλεγμένα, οι ισχυρότερες κορυφές του μηνύματος μειώνονται κατά N dB (λόγος 2:1, κατώφλι 2N dB κάτω από την κορυφή, απόκριση 5 ms, αποδέσμευση 150 ms) και μετά ανακτώνται N dB: οι κορυφές μένουν στην ίδια στάθμη και τα ασθενή μέρη ανεβαίνουν έως N dB.
+SCHEMA DI LAVORAZIONE	ΣΕΙΡΑ ΕΠΕΞΕΡΓΑΣΙΑΣ
+Conversione a 8000 Hz, compressore, filtro, amplificazione (VOLUME), limitazione dei picchi.	Μετατροπή σε 8000 Hz, συμπιεστής, φίλτρο, ενίσχυση (ΕΝΤΑΣΗ), περιορισμός κορυφών.
+IMPOSTAZIONI	ΡΥΘΜΙΣΕΙΣ
+scheda audio di uscita verso il trasmettitore	κάρτα ήχου εξόδου προς τον πομπό
+VOLUME	ΕΝΤΑΣΗ
+livello del file WAV verso la scheda audio. Il cursore ha andamento logaritmico e a ogni avvio parte dal massimo: a sinistra (0) silenzio, poco dopo il livello originale, a destra il massimo (circa 1000 volte). Vale anche per il Play di prova. Il nuovo livello si applica dalla memoria successiva; se il segnale distorce (suono "rotto"), abbassalo.	στάθμη του αρχείου WAV προς την κάρτα ήχου. Το ρυθμιστικό είναι λογαριθμικό και σε κάθε εκκίνηση ξεκινά από το μέγιστο: αριστερά (0) σιωπή, λίγο μετά η αρχική στάθμη, δεξιά το μέγιστο (περίπου 1000 φορές). Ισχύει και για τη δοκιμαστική ακρόαση. Η νέα στάθμη ισχύει από την επόμενη μνήμη· αν το σήμα παραμορφώνεται («σπασμένος» ήχος), χαμηλώστε την.
+Filtro	Φίλτρο
+passa banda sull'audio emesso	ζωνοπερατό στον εκπεμπόμενο ήχο
+Compressore	Συμπιεστής
+compressione sull'audio emesso: off oppure 3...13 dB	συμπίεση του εκπεμπόμενου ήχου: ανενεργή ή 3...13 dB
+porta seriale che comanda il PTT (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)	σειριακή θύρα που ελέγχει το PTT (Windows: COM1...· Mac: /dev/cu.*· Linux: /dev/ttyUSB0...)
+linea della porta usata per il PTT, oppure TCI	γραμμή της θύρας που χρησιμοποιείται για το PTT, ή TCI
+Ritardo (ms)	Καθυστέρηση (ms)
+attesa tra PTT attivo e inizio dell'audio (0-300)	αναμονή ανάμεσα στο ενεργό PTT και την αρχή του ήχου (0-300)
+I menu TX MIXER e PTT si aggiornano ogni volta che li apri, quindi un'interfaccia USB collegata dopo l'avvio compare nell'elenco.	Τα μενού TX MIXER και PTT ενημερώνονται κάθε φορά που τα ανοίγετε, οπότε μια διεπαφή USB που συνδέθηκε μετά την εκκίνηση εμφανίζεται στη λίστα.
+Linux: per usare la porta seriale l'utente deve far parte del gruppo "dialout" (sudo usermod -aG dialout $USER, poi rientrare).	Linux: για να χρησιμοποιήσει τη σειριακή θύρα, ο χρήστης πρέπει να ανήκει στην ομάδα «dialout» (sudo usermod -aG dialout $USER, μετά συνδεθείτε ξανά).
+PTT E AUDIO TRAMITE TCI (SunSDR / ExpertSDR e programmi compatibili)	PTT ΚΑΙ ΗΧΟΣ ΜΕΣΩ TCI (SunSDR / ExpertSDR και συμβατά προγράμματα)
+Scegli TCI accanto a RTS e DTR: al posto della porta seriale compare l'indirizzo del server TCI, nella forma host:porta.	Επιλέξτε TCI δίπλα στα RTS και DTR: στη θέση της σειριακής θύρας εμφανίζεται η διεύθυνση του διακομιστή TCI, με τη μορφή υπολογιστής:θύρα.
+127.0.0.1:40001  (valore iniziale)	127.0.0.1:40001  (αρχική τιμή)
+AetherSDR, Thetis e altri	AetherSDR, Thetis και άλλα
+di solito porta 50001	συνήθως θύρα 50001
+Se la radio e' su un altro computer, scrivi il suo indirizzo di rete (per esempio 192.168.1.20:40001).	Αν ο πομποδέκτης είναι σε άλλον υπολογιστή, γράψτε τη διεύθυνση δικτύου του (για παράδειγμα 192.168.1.20:40001).
+Con TCI il programma:	Με TCI το πρόγραμμα:
+si collega alla radio e attiva la trasmissione con "trx" e sorgente audio TCI;	συνδέεται με τον πομποδέκτη και ενεργοποιεί την εκπομπή με «trx» και πηγή ήχου TCI,
+attende il Ritardo (ms) mandando silenzio;	περιμένει την Καθυστέρηση (ms) στέλνοντας σιωπή,
+manda il file WAV alla radio attraverso il TCI, lavorato come sempre (8000 Hz, compressore, filtro, volume);	στέλνει το αρχείο WAV στον πομποδέκτη μέσω TCI, επεξεργασμένο όπως πάντα (8000 Hz, συμπιεστής, φίλτρο, ένταση),
+a fine audio rilascia la trasmissione e chiude il collegamento.	στο τέλος του ήχου σταματά την εκπομπή και κλείνει τη σύνδεση.
+Con TCI la scheda audio TX MIXER non serve e resta disattivata. In ExpertSDR il TCI deve essere abilitato (Opzioni > TCI) e deve poter comandare la trasmissione. Se la radio non risponde, il motivo compare nella riga di stato e la trasmissione non parte.	Με TCI η κάρτα ήχου TX MIXER δεν χρειάζεται και μένει απενεργοποιημένη. Στο ExpertSDR το TCI πρέπει να είναι ενεργοποιημένο (Επιλογές > TCI) και να μπορεί να ελέγχει την εκπομπή. Αν ο πομποδέκτης δεν απαντά, η αιτία εμφανίζεται στη γραμμή κατάστασης και η εκπομπή δεν ξεκινά.
+COLORI	ΧΡΩΜΑΤΑ
+Il menu Colori, accanto al bottone Help, sceglie lo schema: Chiaro, Notte, Nero, Blu, Viola, Verde. La scelta si applica subito ed e' salvata in WavPTT.ini.	Το μενού Χρώματα, δίπλα στο κουμπί Βοήθεια, επιλέγει το σχήμα: Ανοιχτό, Νύχτα, Μαύρο, Μπλε, Μοβ, Πράσινο. Η επιλογή εφαρμόζεται αμέσως και αποθηκεύεται στο WavPTT.ini.
+LINGUA	ΓΛΩΣΣΑ
+Il menu Lingua, accanto al menu Colori, sceglie la lingua del programma e di questa guida. La scelta si applica subito ed e' salvata in WavPTT.ini.	Το μενού Γλώσσα, δίπλα στο μενού Χρώματα, επιλέγει τη γλώσσα του προγράμματος και αυτού του οδηγού. Η επιλογή εφαρμόζεται αμέσως και αποθηκεύεται στο WavPTT.ini.
+DOVE SONO I DATI	ΠΟΥ ΒΡΙΣΚΟΝΤΑΙ ΤΑ ΔΕΔΟΜΕΝΑ
+Tutto resta nella cartella del programma (su Mac: nella cartella che contiene WavPTT.app):	Όλα μένουν στον φάκελο του προγράμματος (σε Mac: στον φάκελο που περιέχει το WavPTT.app):
+impostazioni e memorie	ρυθμίσεις και μνήμες
+copie dei file WAV assegnati	αντίγραφα των αρχείων WAV που ορίστηκαν
+Il programma non scrive nulla in AppData o nelle cartelle di sistema. La cartella deve essere scrivibile: su Mac conviene tenere WavPTT.app in una cartella propria (per esempio Documenti/WavPTT), non in Applicazioni.	Το πρόγραμμα δεν γράφει τίποτα στο AppData ή σε φακέλους συστήματος. Ο φάκελος πρέπει να επιτρέπει εγγραφή: σε Mac είναι καλύτερα να έχετε το WavPTT.app σε δικό του φάκελο (για παράδειγμα Έγγραφα/WavPTT), όχι στις Εφαρμογές.
+NOTE	ΣΗΜΕΙΩΣΕΙΣ
+Formati accettati: WAV PCM (8/16/24/32 bit) e float, mono o stereo.	Αποδεκτές μορφές: WAV PCM (8/16/24/32 bit) και float, μονοφωνικά ή στερεοφωνικά.
+Se la porta e' occupata da un altro programma, il PTT non si attiva e l'audio non parte: lo vedi scritto nella riga di stato.	Αν η θύρα είναι κατειλημμένη από άλλο πρόγραμμα, το PTT δεν ενεργοποιείται και ο ήχος δεν ξεκινά: το βλέπετε γραμμένο στη γραμμή κατάστασης.
+comandi %s+F1..F8 non disponibili su questo computer %s: restano disattivati fino alla chiusura	οι εντολές %s+F1..F8 δεν είναι διαθέσιμες σε αυτόν τον υπολογιστή %s: ανενεργές μέχρι το κλείσιμο
+%s bloccati da un altro programma: comandi %s disattivati fino alla chiusura	%s σε χρήση από άλλο πρόγραμμα: οι εντολές %s ανενεργές μέχρι το κλείσιμο
+sistema audio non disponibile: %v	το σύστημα ήχου δεν είναι διαθέσιμο: %v
+TX MIXER: scheda audio non trovata - controlla la scelta	TX MIXER: η κάρτα ήχου δεν βρέθηκε - ελέγξτε την επιλογή
+sistema audio non disponibile	το σύστημα ήχου δεν είναι διαθέσιμο
+la scheda audio non si apre a %d Hz: %v	η κάρτα ήχου δεν ανοίγει στα %d Hz: %v
+la scheda audio non parte: %v	η κάρτα ήχου δεν ξεκινά: %v
+la scheda audio non risponde	η κάρτα ήχου δεν αποκρίνεται
+nessuna porta COM selezionata	δεν έχει επιλεγεί θύρα COM
+impossibile aprire %s (occupata o inesistente)	αδύνατο το άνοιγμα της %s (κατειλημμένη ή ανύπαρκτη)
+impossibile attivare la linea su %s	αδύνατη η ενεργοποίηση της γραμμής στη θύρα %s
+messaggi WAV con PTT	μηνύματα WAV με PTT
+Impossibile salvare WavPTT.ini nella cartella del programma: %v	Αδύνατη η αποθήκευση του WavPTT.ini στον φάκελο του προγράμματος: %v
+(scegli)	(επιλέξτε)
+%s (non presente)	%s (δεν υπάρχει)
+Compressore off	Συμπιεστής ανενεργός
+Compressore %d dB	Συμπιεστής %d dB
+File WAV...	Αρχεία WAV...
+Lingua	Γλώσσα
+Colori	Χρώματα
+Help	Βοήθεια
+Pronto - F1..F8 (%s+F1..F8 da altri programmi), Esc interrompe	Έτοιμο - F1..F8 (%s+F1..F8 από άλλα προγράμματα), Esc διακόπτει
+Memorie WAV (F1 - F8)	Μνήμες WAV (F1 - F8)
+Memorie salvate (file copiati nella cartella WAV)	Οι μνήμες αποθηκεύτηκαν (αρχεία στον φάκελο WAV)
+Errore	Σφάλμα
+Scegli il file WAV per F%d	Επιλέξτε το αρχείο WAV για το F%d
+File WAV	Αρχεία WAV
+F%d: nessun file	F%d: κανένα αρχείο
+Ascolto F%d: %s	Ακρόαση F%d: %s
+Chiudi	Κλείσιμο
+Pronto - F1..F8 con la finestra attiva, Esc interrompe	Έτοιμο - F1..F8 με ενεργό το παράθυρο, Esc διακόπτει
+TCI: impossibile collegarsi a %s (ExpertSDR acceso e TCI abilitato?)	TCI: αδύνατη η σύνδεση με %s (λειτουργεί το ExpertSDR και είναι ενεργό το TCI;)
+TCI: collegamento chiuso	TCI: η σύνδεση έκλεισε
+TCI: invio non riuscito: %v	TCI: η αποστολή απέτυχε: %v
+TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)	TCI: ο πομποδέκτης δεν ζητά ήχο (στο ExpertSDR το TCI πρέπει να μπορεί να εκπέμπει)
+TCI: la radio ha smesso di chiedere l'audio	TCI: ο πομποδέκτης σταμάτησε να ζητά ήχο
+TCI: collegamento interrotto	TCI: η σύνδεση διακόπηκε
+Chiaro	Ανοιχτό
+Notte	Νύχτα
+Nero	Μαύρο
+Blu	Μπλε
+Viola	Μοβ
+Verde	Πράσινο
+Play: ascolto sull'uscita audio predefinita, senza PTT.	Αναπαραγωγή: ακρόαση στην προεπιλεγμένη έξοδο ήχου, χωρίς PTT.
+(concedi a WavPTT l'accesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilità)	(δώστε πρόσβαση στο WavPTT στις Ρυθμίσεις συστήματος > Απόρρητο και ασφάλεια > Προσβασιμότητα)
+(servono una sessione X11 e nessun altro programma che li usi)	(χρειάζεται συνεδρία X11 και κανένα άλλο πρόγραμμα που να τα χρησιμοποιεί)
+(bloccati da un altro programma)	(σε χρήση από άλλο πρόγραμμα)

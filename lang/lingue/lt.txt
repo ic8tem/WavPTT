@@ -1,0 +1,144 @@
+# WavPTT - Lietuvių
+impossibile leggere %s	nepavyksta perskaityti %s
+%s non è un file WAV valido	%s nėra tinkamas WAV failas
+%s: formato WAV non riconosciuto	%s: neatpažintas WAV formatas
+%s non contiene audio	%s nėra garso
+formato WAV non gestito	nepalaikomas WAV formatas
+formato WAV non gestito (tipo %d, %d bit)	nepalaikomas WAV formatas (tipas %d, %d bitų)
+audio vuoto	tuščias garsas
+impossibile creare la cartella WAV: %v	nepavyksta sukurti aplanko WAV: %v
+impossibile copiare %s nella cartella WAV	nepavyksta nukopijuoti %s į aplanką WAV
+F%d: nessun file assegnato (usa il bottone File WAV...)	F%d: failas nepriskirtas (naudokite mygtuką „WAV failai...“)
+TX in corso - in coda: %d	Vyksta TX - eilėje: %d
+PTT %s %s attivo - attesa %d ms	PTT %s %s įjungtas - laukiama %d ms
+TX  F%d  %s   (%s %s)   in coda: %d	TX  F%d  %s   (%s %s)   eilėje: %d
+TX - pausa %d ms, poi F%d	TX - pauzė %d ms, po to F%d
+Trasmissione interrotta (Esc) - PTT rilasciato	Siuntimas nutrauktas (Esc) - PTT atleistas
+Pronto - PTT rilasciato	Paruošta - PTT atleistas
+WavPTT - riproduttore di messaggi WAV con PTT su porta seriale\nper Windows, Mac e Linux	WavPTT - WAV pranešimų grotuvas su PTT per nuoseklųjį prievadą\nsistemoms Windows, Mac ir Linux
+COME FUNZIONA	KAIP TAI VEIKIA
+Quando premi una memoria (bottoni F1...F8 o tasti F1...F8), il programma:	Paspaudus atmintį (mygtukus F1...F8 arba klavišus F1...F8), programa:
+apre la porta scelta nel menu PTT (oppure si collega alla radio tramite TCI, vedi sotto);	atidaro meniu PTT pasirinktą prievadą (arba prisijungia prie radijo stoties per TCI, žr. toliau);
+porta allo stato alto (attivo) la linea scelta, RTS oppure DTR; l'altra linea resta bassa;	pasirinktą liniją, RTS arba DTR, nustato į aukštą (aktyvią) būseną; kita linija lieka žema;
+attende il Ritardo (ms) impostato (da 0 a 300 ms);	palaukia nustatytą laiką Delsa (ms) (nuo 0 iki 300 ms);
+riproduce il file WAV della memoria sulla scheda audio TX MIXER;	groja atminties WAV failą garso plokštėje TX MIXER;
+a fine file abbassa la linea e chiude la porta.	failo pabaigoje nuleidžia liniją ir uždaro prievadą.
+TASTI	KLAVIŠAI
+memoria, con la finestra di WavPTT attiva	atmintis, kai WavPTT langas aktyvus
+memoria, anche quando lavori in altri programmi (su Mac: Ctrl+Option+F1...F8)	atmintis, net kai dirbate kitose programose (Mac: Ctrl+Option+F1...F8)
+interrompe la trasmissione e rilascia il PTT (con la finestra di WavPTT attiva)	nutraukia siuntimą ir atleidžia PTT (kai WavPTT langas aktyvus)
+Se all'avvio anche una sola combinazione Ctrl+Alt+F1...F8 e' gia' usata da un altro programma, compare un avviso rosso lampeggiante e tutti i comandi Ctrl+Alt restano disattivati fino alla chiusura.	Jei paleidžiant nors vieną derinį Ctrl+Alt+F1...F8 jau naudoja kita programa, pasirodo mirksintis raudonas įspėjimas ir visos Ctrl+Alt komandos lieka išjungtos iki programos uždarymo.
+Mac: i tasti globali richiedono il permesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilita'. Se i tasti F1...F8 comandano luminosita' e volume, premili insieme al tasto fn.	Mac: visuotiniams klavišams reikia leidimo: System Settings > Privacy & Security > Accessibility. Jei klavišai F1...F8 valdo ryškumą ir garsumą, spauskite juos kartu su klavišu fn.
+Linux: i tasti globali funzionano nelle sessioni X11 (non Wayland).	Linux: visuotiniai klavišai veikia X11 seansuose (ne Wayland).
+PIU' MEMORIE IN FILA	KELIOS ATMINTYS IŠ EILĖS
+Se premi altre memorie mentre una sta suonando, vengono messe in coda nell'ordine in cui le premi. Finita una, il programma attende 50 ms e fa partire la successiva, senza rilasciare il PTT. Il PTT si rilascia solo alla fine dell'ultima memoria in coda.	Jei grojant vienai atminčiai paspausite kitas, jos statomos į eilę paspaudimo tvarka. Vienai pasibaigus, programa palaukia 50 ms ir paleidžia kitą neatleisdama PTT. PTT atleidžiamas tik pasibaigus paskutinei eilės atminčiai.
+ASSEGNARE I FILE WAV	WAV FAILŲ PRISKYRIMAS
+Il bottone "File WAV..." apre la finestra delle memorie:	Mygtukas „WAV failai...“ atidaro atminčių langą:
+sceglie il file WAV per quella memoria	parenka WAV failą tai atminčiai
+Play	Groti
+ascolto di prova sull'uscita audio predefinita del computer, senza attivare il PTT (con filtro, compressore e volume)	bandomasis klausymas numatytajame kompiuterio garso išėjime, neįjungiant PTT (su filtru, kompresoriumi ir garsumu)
+Stop	Stabdyti
+ferma l'ascolto di prova	sustabdo bandomąjį klausymą
+Salva	Išsaugoti
+copia i file scelti nella sottocartella WAV, accanto al programma, e salva le memorie	nukopijuoja pasirinktus failus į poaplankį WAV šalia programos ir išsaugo atmintis
+Annulla	Atšaukti
+chiude senza salvare	uždaro neišsaugant
+AUDIO	GARSAS
+Windows: la scheda audio viene usata tramite il driver MME.	Windows: garso plokštė naudojama per MME tvarkyklę.
+La scheda viene impegnata sempre a 8000 campioni al secondo (16 bit). I file WAV con frequenza diversa vengono convertiti a 8000 Hz prima di partire; la conversione taglia le frequenze sopra circa 3,8 kHz.	Plokštė visada atidaroma 8000 imčių per sekundę dažniu (16 bitų). Kitokio dažnio WAV failai prieš pradedant konvertuojami į 8000 Hz; konvertuojant nupjaunami dažniai, viršijantys maždaug 3,8 kHz.
+FILTRO (menu a tendina accanto al cursore del volume)	FILTRAS (išskleidžiamasis meniu šalia garsumo slankiklio)
+Nessun filtro	Be filtro
+audio senza filtro passa banda	garsas be juostinio filtro
+passa banda per la SSB "normale"	juostinis filtras „įprastam“ SSB
+passa banda piu' stretto, voce piu' penetrante	siauresnis juostinis filtras, skvarbesnis balsas
+passa banda ancora piu' stretto, per segnali deboli	dar siauresnis juostinis filtras silpniems signalams
+I filtri sono Butterworth del 4 ordine su entrambi i lati.	Filtrai yra 4-osios eilės Butterworth abiejose pusėse.
+COMPRESSORE (menu a tendina: off oppure da 3 a 13 dB, a scatti di 1 dB)	KOMPRESORIUS (išskleidžiamasis meniu: išjungtas arba nuo 3 iki 13 dB, 1 dB žingsniu)
+Con N dB scelti, i picchi piu' forti del messaggio vengono ridotti di N dB (rapporto 2:1, soglia 2N dB sotto il picco, attacco 5 ms, rilascio 150 ms) e poi si recuperano N dB: i picchi restano allo stesso livello, le parti deboli salgono fino a N dB.	Pasirinkus N dB, stipriausios pranešimo viršūnės sumažinamos N dB (santykis 2:1, slenkstis 2N dB žemiau viršūnės, suveikimas 5 ms, atleidimas 150 ms), o paskui N dB susigrąžinami: viršūnės lieka to paties lygio, silpnos dalys pakyla iki N dB.
+SCHEMA DI LAVORAZIONE	APDOROJIMO EIGA
+Conversione a 8000 Hz, compressore, filtro, amplificazione (VOLUME), limitazione dei picchi.	Konvertavimas į 8000 Hz, kompresorius, filtras, stiprinimas (GARSUMAS), viršūnių ribojimas.
+IMPOSTAZIONI	NUSTATYMAI
+scheda audio di uscita verso il trasmettitore	išvesties garso plokštė į siųstuvą
+VOLUME	GARSUMAS
+livello del file WAV verso la scheda audio. Il cursore ha andamento logaritmico e a ogni avvio parte dal massimo: a sinistra (0) silenzio, poco dopo il livello originale, a destra il massimo (circa 1000 volte). Vale anche per il Play di prova. Il nuovo livello si applica dalla memoria successiva; se il segnale distorce (suono "rotto"), abbassalo.	WAV failo lygis į garso plokštę. Slankiklis yra logaritminis ir kaskart paleidus prasideda nuo didžiausios vertės: kairėje (0) tyla, šiek tiek toliau pradinis lygis, dešinėje didžiausias (apie 1000 kartų). Galioja ir bandomajam klausymui. Naujas lygis taikomas nuo kitos atminties; jei signalas iškraipytas („sulūžęs“ garsas), sumažinkite jį.
+Filtro	Filtras
+passa banda sull'audio emesso	juostinis filtras siunčiamam garsui
+Compressore	Kompresorius
+compressione sull'audio emesso: off oppure 3...13 dB	siunčiamo garso kompresija: išjungta arba 3...13 dB
+porta seriale che comanda il PTT (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)	nuoseklusis prievadas, valdantis PTT (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)
+linea della porta usata per il PTT, oppure TCI	prievado linija, naudojama PTT, arba TCI
+Ritardo (ms)	Delsa (ms)
+attesa tra PTT attivo e inizio dell'audio (0-300)	laukimas nuo PTT įjungimo iki garso pradžios (0-300)
+I menu TX MIXER e PTT si aggiornano ogni volta che li apri, quindi un'interfaccia USB collegata dopo l'avvio compare nell'elenco.	Meniu TX MIXER ir PTT atnaujinami kaskart juos atidarius, todėl po paleidimo prijungta USB sąsaja atsiranda sąraše.
+Linux: per usare la porta seriale l'utente deve far parte del gruppo "dialout" (sudo usermod -aG dialout $USER, poi rientrare).	Linux: norint naudoti nuoseklųjį prievadą, naudotojas turi priklausyti grupei „dialout“ (sudo usermod -aG dialout $USER, tada prisijunkite iš naujo).
+PTT E AUDIO TRAMITE TCI (SunSDR / ExpertSDR e programmi compatibili)	PTT IR GARSAS PER TCI (SunSDR / ExpertSDR ir suderinamos programos)
+Scegli TCI accanto a RTS e DTR: al posto della porta seriale compare l'indirizzo del server TCI, nella forma host:porta.	Pasirinkite TCI šalia RTS ir DTR: vietoj nuosekliojo prievado atsiranda TCI serverio adresas, forma kompiuteris:prievadas.
+127.0.0.1:40001  (valore iniziale)	127.0.0.1:40001  (pradinė vertė)
+AetherSDR, Thetis e altri	AetherSDR, Thetis ir kiti
+di solito porta 50001	paprastai prievadas 50001
+Se la radio e' su un altro computer, scrivi il suo indirizzo di rete (per esempio 192.168.1.20:40001).	Jei radijo stotis prijungta prie kito kompiuterio, įrašykite jo tinklo adresą (pavyzdžiui, 192.168.1.20:40001).
+Con TCI il programma:	Naudojant TCI programa:
+si collega alla radio e attiva la trasmissione con "trx" e sorgente audio TCI;	prisijungia prie radijo stoties ir įjungia siuntimą su „trx“ ir garso šaltiniu TCI;
+attende il Ritardo (ms) mandando silenzio;	palaukia laiką Delsa (ms), siųsdama tylą;
+manda il file WAV alla radio attraverso il TCI, lavorato come sempre (8000 Hz, compressore, filtro, volume);	siunčia WAV failą radijo stočiai per TCI, apdorotą kaip visada (8000 Hz, kompresorius, filtras, garsumas);
+a fine audio rilascia la trasmissione e chiude il collegamento.	garsui pasibaigus baigia siuntimą ir uždaro ryšį.
+Con TCI la scheda audio TX MIXER non serve e resta disattivata. In ExpertSDR il TCI deve essere abilitato (Opzioni > TCI) e deve poter comandare la trasmissione. Se la radio non risponde, il motivo compare nella riga di stato e la trasmissione non parte.	Naudojant TCI garso plokštė TX MIXER nereikalinga ir lieka išjungta. Programoje ExpertSDR turi būti įjungtas TCI (Options > TCI) ir jam turi būti leista valdyti siuntimą. Jei radijo stotis neatsako, priežastis rodoma būsenos eilutėje ir siuntimas neprasideda.
+COLORI	SPALVOS
+Il menu Colori, accanto al bottone Help, sceglie lo schema: Chiaro, Notte, Nero, Blu, Viola, Verde. La scelta si applica subito ed e' salvata in WavPTT.ini.	Meniu Spalvos šalia mygtuko Pagalba parenka schemą: Šviesi, Naktis, Juoda, Mėlyna, Violetinė, Žalia. Pasirinkimas taikomas iš karto ir išsaugomas faile WavPTT.ini.
+LINGUA	KALBA
+Il menu Lingua, accanto al menu Colori, sceglie la lingua del programma e di questa guida. La scelta si applica subito ed e' salvata in WavPTT.ini.	Meniu Kalba šalia meniu Spalvos parenka programos ir šio vadovo kalbą. Pasirinkimas taikomas iš karto ir išsaugomas faile WavPTT.ini.
+DOVE SONO I DATI	KUR YRA DUOMENYS
+Tutto resta nella cartella del programma (su Mac: nella cartella che contiene WavPTT.app):	Viskas lieka programos aplanke (Mac: aplanke, kuriame yra WavPTT.app):
+impostazioni e memorie	nustatymai ir atmintys
+copie dei file WAV assegnati	priskirtų WAV failų kopijos
+Il programma non scrive nulla in AppData o nelle cartelle di sistema. La cartella deve essere scrivibile: su Mac conviene tenere WavPTT.app in una cartella propria (per esempio Documenti/WavPTT), non in Applicazioni.	Programa nieko nerašo į AppData ar sistemos aplankus. Į aplanką turi būti galima rašyti: Mac kompiuteryje WavPTT.app geriau laikyti atskirame aplanke (pavyzdžiui, Documents/WavPTT), o ne aplanke Applications.
+NOTE	PASTABOS
+Formati accettati: WAV PCM (8/16/24/32 bit) e float, mono o stereo.	Palaikomi formatai: WAV PCM (8/16/24/32 bitų) ir float, mono arba stereo.
+Se la porta e' occupata da un altro programma, il PTT non si attiva e l'audio non parte: lo vedi scritto nella riga di stato.	Jei prievadą naudoja kita programa, PTT neįsijungia ir garsas neprasideda: tai parašyta būsenos eilutėje.
+comandi %s+F1..F8 non disponibili su questo computer %s: restano disattivati fino alla chiusura	komandos %s+F1..F8 šiame kompiuteryje neprieinamos %s: išjungtos iki programos uždarymo
+%s bloccati da un altro programma: comandi %s disattivati fino alla chiusura	%s naudoja kita programa: komandos %s išjungtos iki programos uždarymo
+sistema audio non disponibile: %v	garso sistema neprieinama: %v
+TX MIXER: scheda audio non trovata - controlla la scelta	TX MIXER: garso plokštė nerasta - patikrinkite pasirinkimą
+sistema audio non disponibile	garso sistema neprieinama
+la scheda audio non si apre a %d Hz: %v	garso plokštės nepavyksta atidaryti %d Hz dažniu: %v
+la scheda audio non parte: %v	garso plokštė nepasileidžia: %v
+la scheda audio non risponde	garso plokštė neatsako
+nessuna porta COM selezionata	nepasirinktas COM prievadas
+impossibile aprire %s (occupata o inesistente)	nepavyksta atidaryti %s (užimtas arba neegzistuoja)
+impossibile attivare la linea su %s	nepavyksta įjungti linijos prievade %s
+messaggi WAV con PTT	WAV pranešimai su PTT
+Impossibile salvare WavPTT.ini nella cartella del programma: %v	Nepavyksta išsaugoti WavPTT.ini programos aplanke: %v
+(scegli)	(pasirinkite)
+%s (non presente)	%s (neprijungta)
+Compressore off	Kompresorius išjungtas
+Compressore %d dB	Kompresorius %d dB
+File WAV...	WAV failai...
+Lingua	Kalba
+Colori	Spalvos
+Help	Pagalba
+Pronto - F1..F8 (%s+F1..F8 da altri programmi), Esc interrompe	Paruošta - F1..F8 (%s+F1..F8 iš kitų programų), Esc nutraukia
+Memorie WAV (F1 - F8)	WAV atmintys (F1 - F8)
+Memorie salvate (file copiati nella cartella WAV)	Atmintys išsaugotos (failai nukopijuoti į aplanką WAV)
+Errore	Klaida
+Scegli il file WAV per F%d	Pasirinkite WAV failą atminčiai F%d
+File WAV	WAV failai
+F%d: nessun file	F%d: nėra failo
+Ascolto F%d: %s	Klausoma F%d: %s
+Chiudi	Uždaryti
+Pronto - F1..F8 con la finestra attiva, Esc interrompe	Paruošta - F1..F8, kai langas aktyvus, Esc nutraukia
+TCI: impossibile collegarsi a %s (ExpertSDR acceso e TCI abilitato?)	TCI: nepavyksta prisijungti prie %s (ar ExpertSDR veikia ir TCI įjungtas?)
+TCI: collegamento chiuso	TCI: ryšys uždarytas
+TCI: invio non riuscito: %v	TCI: išsiųsti nepavyko: %v
+TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)	TCI: radijo stotis neprašo garso (programoje ExpertSDR TCI turi būti leista siųsti)
+TCI: la radio ha smesso di chiedere l'audio	TCI: radijo stotis nustojo prašyti garso
+TCI: collegamento interrotto	TCI: ryšys nutrūko
+Chiaro	Šviesi
+Notte	Naktis
+Nero	Juoda
+Blu	Mėlyna
+Viola	Violetinė
+Verde	Žalia
+Play: ascolto sull'uscita audio predefinita, senza PTT.	Groti: klausymas numatytajame garso išėjime, be PTT.
+(concedi a WavPTT l'accesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilità)	(suteikite WavPTT prieigą: System Settings > Privacy & Security > Accessibility)
+(servono una sessione X11 e nessun altro programma che li usi)	(reikia X11 seanso ir kad jokia kita programa jų nenaudotų)
+(bloccati da un altro programma)	(naudoja kita programa)
