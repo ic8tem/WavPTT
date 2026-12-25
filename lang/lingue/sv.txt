@@ -1,0 +1,144 @@
+# WavPTT - Svenska
+impossibile leggere %s	kan inte läsa %s
+%s non è un file WAV valido	%s är inte en giltig WAV-fil
+%s: formato WAV non riconosciuto	%s: WAV-formatet känns inte igen
+%s non contiene audio	%s innehåller inget ljud
+formato WAV non gestito	WAV-formatet stöds inte
+formato WAV non gestito (tipo %d, %d bit)	WAV-formatet stöds inte (typ %d, %d bitar)
+audio vuoto	tomt ljud
+impossibile creare la cartella WAV: %v	kan inte skapa WAV-mappen: %v
+impossibile copiare %s nella cartella WAV	kan inte kopiera %s till WAV-mappen
+F%d: nessun file assegnato (usa il bottone File WAV...)	F%d: ingen fil tilldelad (använd knappen ”WAV-filer...”)
+TX in corso - in coda: %d	TX pågår - i kö: %d
+PTT %s %s attivo - attesa %d ms	PTT %s %s aktiv - väntar %d ms
+TX  F%d  %s   (%s %s)   in coda: %d	TX  F%d  %s   (%s %s)   i kö: %d
+TX - pausa %d ms, poi F%d	TX - paus %d ms, sedan F%d
+Trasmissione interrotta (Esc) - PTT rilasciato	Sändningen avbruten (Esc) - PTT släppt
+Pronto - PTT rilasciato	Klar - PTT släppt
+WavPTT - riproduttore di messaggi WAV con PTT su porta seriale\nper Windows, Mac e Linux	WavPTT - uppspelare av WAV-meddelanden med PTT via serieport\nför Windows, Mac och Linux
+COME FUNZIONA	SÅ FUNGERAR DET
+Quando premi una memoria (bottoni F1...F8 o tasti F1...F8), il programma:	När du trycker på ett minne (knapparna F1...F8 eller tangenterna F1...F8) gör programmet så här:
+apre la porta scelta nel menu PTT (oppure si collega alla radio tramite TCI, vedi sotto);	öppnar porten som valts i menyn PTT (eller ansluter till radion via TCI, se nedan);
+porta allo stato alto (attivo) la linea scelta, RTS oppure DTR; l'altra linea resta bassa;	sätter den valda linjen, RTS eller DTR, hög (aktiv); den andra linjen förblir låg;
+attende il Ritardo (ms) impostato (da 0 a 300 ms);	väntar den inställda tiden Fördröjning (ms) (0 till 300 ms);
+riproduce il file WAV della memoria sulla scheda audio TX MIXER;	spelar upp minnets WAV-fil på ljudkortet TX MIXER;
+a fine file abbassa la linea e chiude la porta.	sänker linjen vid filens slut och stänger porten.
+TASTI	TANGENTER
+memoria, con la finestra di WavPTT attiva	minne, när WavPTT:s fönster är aktivt
+memoria, anche quando lavori in altri programmi (su Mac: Ctrl+Option+F1...F8)	minne, även när du arbetar i andra program (på Mac: Ctrl+Option+F1...F8)
+interrompe la trasmissione e rilascia il PTT (con la finestra di WavPTT attiva)	avbryter sändningen och släpper PTT (när WavPTT:s fönster är aktivt)
+Se all'avvio anche una sola combinazione Ctrl+Alt+F1...F8 e' gia' usata da un altro programma, compare un avviso rosso lampeggiante e tutti i comandi Ctrl+Alt restano disattivati fino alla chiusura.	Om ens en enda av kombinationerna Ctrl+Alt+F1...F8 redan används av ett annat program vid start visas en röd blinkande varning, och alla Ctrl+Alt-kommandon är avstängda tills programmet stängs.
+Mac: i tasti globali richiedono il permesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilita'. Se i tasti F1...F8 comandano luminosita' e volume, premili insieme al tasto fn.	Mac: globala tangenter kräver tillåtelse i Systeminställningar > Integritet och säkerhet > Hjälpmedel. Om tangenterna F1...F8 styr ljusstyrka och volym, tryck dem tillsammans med fn-tangenten.
+Linux: i tasti globali funzionano nelle sessioni X11 (non Wayland).	Linux: globala tangenter fungerar i X11-sessioner (inte Wayland).
+PIU' MEMORIE IN FILA	FLERA MINNEN I RAD
+Se premi altre memorie mentre una sta suonando, vengono messe in coda nell'ordine in cui le premi. Finita una, il programma attende 50 ms e fa partire la successiva, senza rilasciare il PTT. Il PTT si rilascia solo alla fine dell'ultima memoria in coda.	Om du trycker på andra minnen medan ett spelas läggs de i kö i den ordning du trycker. När ett är klart väntar programmet 50 ms och startar nästa utan att släppa PTT. PTT släpps först efter det sista minnet i kön.
+ASSEGNARE I FILE WAV	TILLDELA WAV-FILER
+Il bottone "File WAV..." apre la finestra delle memorie:	Knappen ”WAV-filer...” öppnar minnesfönstret:
+sceglie il file WAV per quella memoria	väljer WAV-fil för det minnet
+Play	Spela
+ascolto di prova sull'uscita audio predefinita del computer, senza attivare il PTT (con filtro, compressore e volume)	provlyssning på datorns standardljudutgång, utan att aktivera PTT (med filter, kompressor och volym)
+Stop	Stopp
+ferma l'ascolto di prova	stoppar provlyssningen
+Salva	Spara
+copia i file scelti nella sottocartella WAV, accanto al programma, e salva le memorie	kopierar de valda filerna till undermappen WAV bredvid programmet och sparar minnena
+Annulla	Avbryt
+chiude senza salvare	stänger utan att spara
+AUDIO	LJUD
+Windows: la scheda audio viene usata tramite il driver MME.	Windows: ljudkortet används via MME-drivrutinen.
+La scheda viene impegnata sempre a 8000 campioni al secondo (16 bit). I file WAV con frequenza diversa vengono convertiti a 8000 Hz prima di partire; la conversione taglia le frequenze sopra circa 3,8 kHz.	Kortet öppnas alltid med 8000 sampel per sekund (16 bitar). WAV-filer med annan samplingsfrekvens omvandlas till 8000 Hz före start; omvandlingen tar bort frekvenser över cirka 3,8 kHz.
+FILTRO (menu a tendina accanto al cursore del volume)	FILTER (rullgardinsmeny bredvid volymreglaget)
+Nessun filtro	Inget filter
+audio senza filtro passa banda	ljud utan bandpassfilter
+passa banda per la SSB "normale"	bandpass för ”vanlig” SSB
+passa banda piu' stretto, voce piu' penetrante	smalare bandpass, mer genomträngande röst
+passa banda ancora piu' stretto, per segnali deboli	ännu smalare bandpass, för svaga signaler
+I filtri sono Butterworth del 4 ordine su entrambi i lati.	Filtren är av typen Butterworth, 4:e ordningen, på båda sidor.
+COMPRESSORE (menu a tendina: off oppure da 3 a 13 dB, a scatti di 1 dB)	KOMPRESSOR (rullgardinsmeny: av eller 3 till 13 dB i steg om 1 dB)
+Con N dB scelti, i picchi piu' forti del messaggio vengono ridotti di N dB (rapporto 2:1, soglia 2N dB sotto il picco, attacco 5 ms, rilascio 150 ms) e poi si recuperano N dB: i picchi restano allo stesso livello, le parti deboli salgono fino a N dB.	Med N dB valda sänks meddelandets starkaste toppar med N dB (förhållande 2:1, tröskel 2N dB under toppen, attack 5 ms, release 150 ms) och därefter återtas N dB: topparna stannar på samma nivå och de svaga delarna höjs med upp till N dB.
+SCHEMA DI LAVORAZIONE	BEARBETNINGSKEDJA
+Conversione a 8000 Hz, compressore, filtro, amplificazione (VOLUME), limitazione dei picchi.	Omvandling till 8000 Hz, kompressor, filter, förstärkning (VOLYM), toppbegränsning.
+IMPOSTAZIONI	INSTÄLLNINGAR
+scheda audio di uscita verso il trasmettitore	ljudkort ut till sändaren
+VOLUME	VOLYM
+livello del file WAV verso la scheda audio. Il cursore ha andamento logaritmico e a ogni avvio parte dal massimo: a sinistra (0) silenzio, poco dopo il livello originale, a destra il massimo (circa 1000 volte). Vale anche per il Play di prova. Il nuovo livello si applica dalla memoria successiva; se il segnale distorce (suono "rotto"), abbassalo.	WAV-filens nivå till ljudkortet. Reglaget är logaritmiskt och står på max vid varje start: till vänster (0) tystnad, strax därefter originalnivån, till höger max (cirka 1000 gånger). Gäller även provlyssning. Den nya nivån gäller från nästa minne; om signalen förvrängs (”trasigt” ljud), sänk den.
+Filtro	Filter
+passa banda sull'audio emesso	bandpass på det utsända ljudet
+Compressore	Kompressor
+compressione sull'audio emesso: off oppure 3...13 dB	kompression av det utsända ljudet: av eller 3...13 dB
+porta seriale che comanda il PTT (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)	serieport som styr PTT (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)
+linea della porta usata per il PTT, oppure TCI	portlinje som används för PTT, eller TCI
+Ritardo (ms)	Fördröjning (ms)
+attesa tra PTT attivo e inizio dell'audio (0-300)	väntetid mellan PTT till och ljudets början (0-300)
+I menu TX MIXER e PTT si aggiornano ogni volta che li apri, quindi un'interfaccia USB collegata dopo l'avvio compare nell'elenco.	Menyerna TX MIXER och PTT uppdateras varje gång du öppnar dem, så ett USB-interface som ansluts efter start visas i listan.
+Linux: per usare la porta seriale l'utente deve far parte del gruppo "dialout" (sudo usermod -aG dialout $USER, poi rientrare).	Linux: för att använda serieporten måste användaren tillhöra gruppen ”dialout” (sudo usermod -aG dialout $USER, logga sedan in igen).
+PTT E AUDIO TRAMITE TCI (SunSDR / ExpertSDR e programmi compatibili)	PTT OCH LJUD VIA TCI (SunSDR / ExpertSDR och kompatibla program)
+Scegli TCI accanto a RTS e DTR: al posto della porta seriale compare l'indirizzo del server TCI, nella forma host:porta.	Välj TCI bredvid RTS och DTR: i stället för serieporten visas TCI-serverns adress i formen värd:port.
+127.0.0.1:40001  (valore iniziale)	127.0.0.1:40001  (startvärde)
+AetherSDR, Thetis e altri	AetherSDR, Thetis med flera
+di solito porta 50001	vanligtvis port 50001
+Se la radio e' su un altro computer, scrivi il suo indirizzo di rete (per esempio 192.168.1.20:40001).	Om radion finns på en annan dator, skriv dess nätverksadress (till exempel 192.168.1.20:40001).
+Con TCI il programma:	Med TCI gör programmet så här:
+si collega alla radio e attiva la trasmissione con "trx" e sorgente audio TCI;	ansluter till radion och startar sändningen med ”trx” och ljudkälla TCI;
+attende il Ritardo (ms) mandando silenzio;	väntar tiden Fördröjning (ms) och skickar tystnad under tiden;
+manda il file WAV alla radio attraverso il TCI, lavorato come sempre (8000 Hz, compressore, filtro, volume);	skickar WAV-filen till radion via TCI, bearbetad som vanligt (8000 Hz, kompressor, filter, volym);
+a fine audio rilascia la trasmissione e chiude il collegamento.	avslutar sändningen vid ljudets slut och stänger anslutningen.
+Con TCI la scheda audio TX MIXER non serve e resta disattivata. In ExpertSDR il TCI deve essere abilitato (Opzioni > TCI) e deve poter comandare la trasmissione. Se la radio non risponde, il motivo compare nella riga di stato e la trasmissione non parte.	Med TCI behövs inte ljudkortet TX MIXER och det är avstängt. I ExpertSDR måste TCI vara aktiverat (Alternativ > TCI) och få styra sändningen. Om radion inte svarar visas orsaken på statusraden och sändningen startar inte.
+COLORI	FÄRGER
+Il menu Colori, accanto al bottone Help, sceglie lo schema: Chiaro, Notte, Nero, Blu, Viola, Verde. La scelta si applica subito ed e' salvata in WavPTT.ini.	Menyn Färger, bredvid knappen Hjälp, väljer schema: Ljust, Natt, Svart, Blått, Lila, Grönt. Valet gäller direkt och sparas i WavPTT.ini.
+LINGUA	SPRÅK
+Il menu Lingua, accanto al menu Colori, sceglie la lingua del programma e di questa guida. La scelta si applica subito ed e' salvata in WavPTT.ini.	Menyn Språk, bredvid menyn Färger, väljer språk för programmet och den här guiden. Valet gäller direkt och sparas i WavPTT.ini.
+DOVE SONO I DATI	VAR DATA FINNS
+Tutto resta nella cartella del programma (su Mac: nella cartella che contiene WavPTT.app):	Allt stannar i programmets mapp (på Mac: i mappen som innehåller WavPTT.app):
+impostazioni e memorie	inställningar och minnen
+copie dei file WAV assegnati	kopior av de tilldelade WAV-filerna
+Il programma non scrive nulla in AppData o nelle cartelle di sistema. La cartella deve essere scrivibile: su Mac conviene tenere WavPTT.app in una cartella propria (per esempio Documenti/WavPTT), non in Applicazioni.	Programmet skriver ingenting i AppData eller i systemmappar. Mappen måste vara skrivbar: på Mac är det bäst att ha WavPTT.app i en egen mapp (till exempel Dokument/WavPTT), inte i Program.
+NOTE	ANMÄRKNINGAR
+Formati accettati: WAV PCM (8/16/24/32 bit) e float, mono o stereo.	Format som stöds: WAV PCM (8/16/24/32 bitar) och flyttal, mono eller stereo.
+Se la porta e' occupata da un altro programma, il PTT non si attiva e l'audio non parte: lo vedi scritto nella riga di stato.	Om porten är upptagen av ett annat program aktiveras inte PTT och ljudet startar inte: det står då på statusraden.
+comandi %s+F1..F8 non disponibili su questo computer %s: restano disattivati fino alla chiusura	kommandona %s+F1..F8 är inte tillgängliga på den här datorn %s: avstängda tills programmet stängs
+%s bloccati da un altro programma: comandi %s disattivati fino alla chiusura	%s används av ett annat program: kommandona %s är avstängda tills programmet stängs
+sistema audio non disponibile: %v	ljudsystemet är inte tillgängligt: %v
+TX MIXER: scheda audio non trovata - controlla la scelta	TX MIXER: ljudkortet hittades inte - kontrollera valet
+sistema audio non disponibile	ljudsystemet är inte tillgängligt
+la scheda audio non si apre a %d Hz: %v	ljudkortet kan inte öppnas på %d Hz: %v
+la scheda audio non parte: %v	ljudkortet startar inte: %v
+la scheda audio non risponde	ljudkortet svarar inte
+nessuna porta COM selezionata	ingen COM-port vald
+impossibile aprire %s (occupata o inesistente)	kan inte öppna %s (upptagen eller finns inte)
+impossibile attivare la linea su %s	kan inte aktivera linjen på %s
+messaggi WAV con PTT	WAV-meddelanden med PTT
+Impossibile salvare WavPTT.ini nella cartella del programma: %v	Kan inte spara WavPTT.ini i programmets mapp: %v
+(scegli)	(välj)
+%s (non presente)	%s (finns inte)
+Compressore off	Kompressor av
+Compressore %d dB	Kompressor %d dB
+File WAV...	WAV-filer...
+Lingua	Språk
+Colori	Färger
+Help	Hjälp
+Pronto - F1..F8 (%s+F1..F8 da altri programmi), Esc interrompe	Klar - F1..F8 (%s+F1..F8 från andra program), Esc avbryter
+Memorie WAV (F1 - F8)	WAV-minnen (F1 - F8)
+Memorie salvate (file copiati nella cartella WAV)	Minnena sparade (filerna kopierade till WAV-mappen)
+Errore	Fel
+Scegli il file WAV per F%d	Välj WAV-fil för F%d
+File WAV	WAV-filer
+F%d: nessun file	F%d: ingen fil
+Ascolto F%d: %s	Lyssnar F%d: %s
+Chiudi	Stäng
+Pronto - F1..F8 con la finestra attiva, Esc interrompe	Klar - F1..F8 när fönstret är aktivt, Esc avbryter
+TCI: impossibile collegarsi a %s (ExpertSDR acceso e TCI abilitato?)	TCI: kan inte ansluta till %s (är ExpertSDR igång och TCI aktiverat?)
+TCI: collegamento chiuso	TCI: anslutningen stängd
+TCI: invio non riuscito: %v	TCI: sändning av data misslyckades: %v
+TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)	TCI: radion begär inget ljud (i ExpertSDR måste TCI få sända)
+TCI: la radio ha smesso di chiedere l'audio	TCI: radion har slutat begära ljud
+TCI: collegamento interrotto	TCI: anslutningen bröts
+Chiaro	Ljust
+Notte	Natt
+Nero	Svart
+Blu	Blått
+Viola	Lila
+Verde	Grönt
+Play: ascolto sull'uscita audio predefinita, senza PTT.	Spela: lyssning på standardljudutgången, utan PTT.
+(concedi a WavPTT l'accesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilità)	(ge WavPTT åtkomst i Systeminställningar > Integritet och säkerhet > Hjälpmedel)
+(servono una sessione X11 e nessun altro programma che li usi)	(kräver en X11-session och att inget annat program använder dem)
+(bloccati da un altro programma)	(används av ett annat program)

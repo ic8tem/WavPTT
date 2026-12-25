@@ -1,0 +1,144 @@
+# WavPTT - Nederlands
+impossibile leggere %s	kan %s niet lezen
+%s non è un file WAV valido	%s is geen geldig WAV-bestand
+%s: formato WAV non riconosciuto	%s: WAV-formaat niet herkend
+%s non contiene audio	%s bevat geen audio
+formato WAV non gestito	WAV-formaat niet ondersteund
+formato WAV non gestito (tipo %d, %d bit)	WAV-formaat niet ondersteund (type %d, %d bit)
+audio vuoto	lege audio
+impossibile creare la cartella WAV: %v	kan de WAV-map niet aanmaken: %v
+impossibile copiare %s nella cartella WAV	kan %s niet naar de WAV-map kopiëren
+F%d: nessun file assegnato (usa il bottone File WAV...)	F%d: geen bestand toegewezen (gebruik de knop "WAV-bestanden...")
+TX in corso - in coda: %d	TX bezig - in wachtrij: %d
+PTT %s %s attivo - attesa %d ms	PTT %s %s actief - wachten %d ms
+TX  F%d  %s   (%s %s)   in coda: %d	TX  F%d  %s   (%s %s)   in wachtrij: %d
+TX - pausa %d ms, poi F%d	TX - pauze %d ms, dan F%d
+Trasmissione interrotta (Esc) - PTT rilasciato	Uitzending onderbroken (Esc) - PTT losgelaten
+Pronto - PTT rilasciato	Gereed - PTT losgelaten
+WavPTT - riproduttore di messaggi WAV con PTT su porta seriale\nper Windows, Mac e Linux	WavPTT - speler voor WAV-berichten met PTT via seriële poort\nvoor Windows, Mac en Linux
+COME FUNZIONA	HOE HET WERKT
+Quando premi una memoria (bottoni F1...F8 o tasti F1...F8), il programma:	Als je een geheugen indrukt (knoppen F1...F8 of toetsen F1...F8), dan zal het programma:
+apre la porta scelta nel menu PTT (oppure si collega alla radio tramite TCI, vedi sotto);	de poort openen die in het menu PTT is gekozen (of via TCI verbinding maken met de radio, zie hieronder);
+porta allo stato alto (attivo) la linea scelta, RTS oppure DTR; l'altra linea resta bassa;	de gekozen lijn, RTS of DTR, hoog (actief) maken; de andere lijn blijft laag;
+attende il Ritardo (ms) impostato (da 0 a 300 ms);	de ingestelde Vertraging (ms) afwachten (0 tot 300 ms);
+riproduce il file WAV della memoria sulla scheda audio TX MIXER;	het WAV-bestand van het geheugen afspelen op de geluidskaart TX MIXER;
+a fine file abbassa la linea e chiude la porta.	aan het einde van het bestand de lijn laag maken en de poort sluiten.
+TASTI	TOETSEN
+memoria, con la finestra di WavPTT attiva	geheugen, als het venster van WavPTT actief is
+memoria, anche quando lavori in altri programmi (su Mac: Ctrl+Option+F1...F8)	geheugen, ook als je in andere programma's werkt (op de Mac: Ctrl+Option+F1...F8)
+interrompe la trasmissione e rilascia il PTT (con la finestra di WavPTT attiva)	onderbreekt de uitzending en laat de PTT los (als het venster van WavPTT actief is)
+Se all'avvio anche una sola combinazione Ctrl+Alt+F1...F8 e' gia' usata da un altro programma, compare un avviso rosso lampeggiante e tutti i comandi Ctrl+Alt restano disattivati fino alla chiusura.	Als bij het starten ook maar één combinatie Ctrl+Alt+F1...F8 al door een ander programma wordt gebruikt, verschijnt een rode knipperende waarschuwing en blijven alle Ctrl+Alt-opdrachten uitgeschakeld tot het afsluiten.
+Mac: i tasti globali richiedono il permesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilita'. Se i tasti F1...F8 comandano luminosita' e volume, premili insieme al tasto fn.	Mac: globale toetsen vereisen toestemming in Systeeminstellingen > Privacy en beveiliging > Toegankelijkheid. Als de toetsen F1...F8 helderheid en volume regelen, druk ze dan samen met de fn-toets in.
+Linux: i tasti globali funzionano nelle sessioni X11 (non Wayland).	Linux: globale toetsen werken in X11-sessies (niet in Wayland).
+PIU' MEMORIE IN FILA	MEERDERE GEHEUGENS ACHTER ELKAAR
+Se premi altre memorie mentre una sta suonando, vengono messe in coda nell'ordine in cui le premi. Finita una, il programma attende 50 ms e fa partire la successiva, senza rilasciare il PTT. Il PTT si rilascia solo alla fine dell'ultima memoria in coda.	Als je andere geheugens indrukt terwijl er een speelt, komen ze in de wachtrij in de volgorde waarin je ze indrukt. Is er een klaar, dan wacht het programma 50 ms en start het de volgende zonder de PTT los te laten. De PTT wordt pas losgelaten na het laatste geheugen in de wachtrij.
+ASSEGNARE I FILE WAV	WAV-BESTANDEN TOEWIJZEN
+Il bottone "File WAV..." apre la finestra delle memorie:	De knop "WAV-bestanden..." opent het venster van de geheugens:
+sceglie il file WAV per quella memoria	kiest het WAV-bestand voor dat geheugen
+Play	Afspelen
+ascolto di prova sull'uscita audio predefinita del computer, senza attivare il PTT (con filtro, compressore e volume)	proefbeluistering via de standaard audio-uitgang van de computer, zonder de PTT te activeren (met filter, compressor en volume)
+Stop	Stop
+ferma l'ascolto di prova	stopt de proefbeluistering
+Salva	Opslaan
+copia i file scelti nella sottocartella WAV, accanto al programma, e salva le memorie	kopieert de gekozen bestanden naar de submap WAV naast het programma en slaat de geheugens op
+Annulla	Annuleren
+chiude senza salvare	sluit zonder op te slaan
+AUDIO	AUDIO
+Windows: la scheda audio viene usata tramite il driver MME.	Windows: de geluidskaart wordt gebruikt via het MME-stuurprogramma.
+La scheda viene impegnata sempre a 8000 campioni al secondo (16 bit). I file WAV con frequenza diversa vengono convertiti a 8000 Hz prima di partire; la conversione taglia le frequenze sopra circa 3,8 kHz.	De kaart wordt altijd geopend met 8000 samples per seconde (16 bit). WAV-bestanden met een andere samplefrequentie worden vóór het starten naar 8000 Hz omgezet; daarbij vallen frequenties boven ongeveer 3,8 kHz weg.
+FILTRO (menu a tendina accanto al cursore del volume)	FILTER (keuzemenu naast de volumeregelaar)
+Nessun filtro	Geen filter
+audio senza filtro passa banda	audio zonder banddoorlaatfilter
+passa banda per la SSB "normale"	banddoorlaat voor "normale" SSB
+passa banda piu' stretto, voce piu' penetrante	smallere banddoorlaat, doordringender stem
+passa banda ancora piu' stretto, per segnali deboli	nog smallere banddoorlaat, voor zwakke signalen
+I filtri sono Butterworth del 4 ordine su entrambi i lati.	De filters zijn Butterworth-filters van de 4e orde aan beide kanten.
+COMPRESSORE (menu a tendina: off oppure da 3 a 13 dB, a scatti di 1 dB)	COMPRESSOR (keuzemenu: uit of 3 tot 13 dB in stappen van 1 dB)
+Con N dB scelti, i picchi piu' forti del messaggio vengono ridotti di N dB (rapporto 2:1, soglia 2N dB sotto il picco, attacco 5 ms, rilascio 150 ms) e poi si recuperano N dB: i picchi restano allo stesso livello, le parti deboli salgono fino a N dB.	Bij N gekozen dB worden de sterkste pieken van het bericht met N dB verlaagd (verhouding 2:1, drempel 2N dB onder de piek, attack 5 ms, release 150 ms) en daarna N dB teruggewonnen: de pieken blijven op hetzelfde niveau, de zwakke delen stijgen tot N dB.
+SCHEMA DI LAVORAZIONE	VERWERKINGSKETEN
+Conversione a 8000 Hz, compressore, filtro, amplificazione (VOLUME), limitazione dei picchi.	Omzetting naar 8000 Hz, compressor, filter, versterking (VOLUME), begrenzing van de pieken.
+IMPOSTAZIONI	INSTELLINGEN
+scheda audio di uscita verso il trasmettitore	uitgaande geluidskaart naar de zender
+VOLUME	VOLUME
+livello del file WAV verso la scheda audio. Il cursore ha andamento logaritmico e a ogni avvio parte dal massimo: a sinistra (0) silenzio, poco dopo il livello originale, a destra il massimo (circa 1000 volte). Vale anche per il Play di prova. Il nuovo livello si applica dalla memoria successiva; se il segnale distorce (suono "rotto"), abbassalo.	niveau van het WAV-bestand naar de geluidskaart. De regelaar werkt logaritmisch en staat bij elke start op maximum: links (0) stilte, vlak daarna het oorspronkelijke niveau, rechts het maximum (ongeveer 1000 keer). Geldt ook voor de proefbeluistering. Het nieuwe niveau geldt vanaf het volgende geheugen; als het signaal vervormt ("kapot" geluid), zet het dan lager.
+Filtro	Filter
+passa banda sull'audio emesso	banddoorlaat op de uitgezonden audio
+Compressore	Compressor
+compressione sull'audio emesso: off oppure 3...13 dB	compressie van de uitgezonden audio: uit of 3...13 dB
+porta seriale che comanda il PTT (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)	seriële poort die de PTT bedient (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)
+linea della porta usata per il PTT, oppure TCI	lijn van de poort die voor de PTT wordt gebruikt, of TCI
+Ritardo (ms)	Vertraging (ms)
+attesa tra PTT attivo e inizio dell'audio (0-300)	wachttijd tussen PTT aan en begin van de audio (0-300)
+I menu TX MIXER e PTT si aggiornano ogni volta che li apri, quindi un'interfaccia USB collegata dopo l'avvio compare nell'elenco.	De menu's TX MIXER en PTT worden telkens bij het openen bijgewerkt, dus een USB-interface die na het starten wordt aangesloten verschijnt in de lijst.
+Linux: per usare la porta seriale l'utente deve far parte del gruppo "dialout" (sudo usermod -aG dialout $USER, poi rientrare).	Linux: om de seriële poort te gebruiken moet de gebruiker lid zijn van de groep "dialout" (sudo usermod -aG dialout $USER, daarna opnieuw aanmelden).
+PTT E AUDIO TRAMITE TCI (SunSDR / ExpertSDR e programmi compatibili)	PTT EN AUDIO VIA TCI (SunSDR / ExpertSDR en compatibele programma's)
+Scegli TCI accanto a RTS e DTR: al posto della porta seriale compare l'indirizzo del server TCI, nella forma host:porta.	Kies TCI naast RTS en DTR: in plaats van de seriële poort verschijnt het adres van de TCI-server, in de vorm host:poort.
+127.0.0.1:40001  (valore iniziale)	127.0.0.1:40001  (beginwaarde)
+AetherSDR, Thetis e altri	AetherSDR, Thetis en andere
+di solito porta 50001	meestal poort 50001
+Se la radio e' su un altro computer, scrivi il suo indirizzo di rete (per esempio 192.168.1.20:40001).	Als de radio op een andere computer staat, vul dan het netwerkadres daarvan in (bijvoorbeeld 192.168.1.20:40001).
+Con TCI il programma:	Met TCI zal het programma:
+si collega alla radio e attiva la trasmissione con "trx" e sorgente audio TCI;	verbinding maken met de radio en de uitzending starten met "trx" en audiobron TCI;
+attende il Ritardo (ms) mandando silenzio;	de Vertraging (ms) afwachten en ondertussen stilte sturen;
+manda il file WAV alla radio attraverso il TCI, lavorato come sempre (8000 Hz, compressore, filtro, volume);	het WAV-bestand via TCI naar de radio sturen, bewerkt zoals altijd (8000 Hz, compressor, filter, volume);
+a fine audio rilascia la trasmissione e chiude il collegamento.	aan het einde van de audio de uitzending stoppen en de verbinding sluiten.
+Con TCI la scheda audio TX MIXER non serve e resta disattivata. In ExpertSDR il TCI deve essere abilitato (Opzioni > TCI) e deve poter comandare la trasmissione. Se la radio non risponde, il motivo compare nella riga di stato e la trasmissione non parte.	Met TCI is de geluidskaart TX MIXER niet nodig en blijft die uitgeschakeld. In ExpertSDR moet TCI ingeschakeld zijn (Opties > TCI) en de uitzending mogen bedienen. Als de radio niet antwoordt, staat de reden in de statusregel en start de uitzending niet.
+COLORI	KLEUREN
+Il menu Colori, accanto al bottone Help, sceglie lo schema: Chiaro, Notte, Nero, Blu, Viola, Verde. La scelta si applica subito ed e' salvata in WavPTT.ini.	Het menu Kleuren, naast de knop Help, kiest het schema: Licht, Nacht, Zwart, Blauw, Paars, Groen. De keuze geldt meteen en wordt opgeslagen in WavPTT.ini.
+LINGUA	TAAL
+Il menu Lingua, accanto al menu Colori, sceglie la lingua del programma e di questa guida. La scelta si applica subito ed e' salvata in WavPTT.ini.	Het menu Taal, naast het menu Kleuren, kiest de taal van het programma en van deze handleiding. De keuze geldt meteen en wordt opgeslagen in WavPTT.ini.
+DOVE SONO I DATI	WAAR DE GEGEVENS STAAN
+Tutto resta nella cartella del programma (su Mac: nella cartella che contiene WavPTT.app):	Alles blijft in de map van het programma (op de Mac: in de map die WavPTT.app bevat):
+impostazioni e memorie	instellingen en geheugens
+copie dei file WAV assegnati	kopieën van de toegewezen WAV-bestanden
+Il programma non scrive nulla in AppData o nelle cartelle di sistema. La cartella deve essere scrivibile: su Mac conviene tenere WavPTT.app in una cartella propria (per esempio Documenti/WavPTT), non in Applicazioni.	Het programma schrijft niets in AppData of in systeemmappen. De map moet beschrijfbaar zijn: op de Mac kun je WavPTT.app het best in een eigen map zetten (bijvoorbeeld Documenten/WavPTT), niet in Programma's.
+NOTE	OPMERKINGEN
+Formati accettati: WAV PCM (8/16/24/32 bit) e float, mono o stereo.	Ondersteunde formaten: WAV PCM (8/16/24/32 bit) en float, mono of stereo.
+Se la porta e' occupata da un altro programma, il PTT non si attiva e l'audio non parte: lo vedi scritto nella riga di stato.	Als de poort bezet is door een ander programma, wordt de PTT niet geactiveerd en start de audio niet: dat staat dan in de statusregel.
+comandi %s+F1..F8 non disponibili su questo computer %s: restano disattivati fino alla chiusura	opdrachten %s+F1..F8 niet beschikbaar op deze computer %s: uitgeschakeld tot het afsluiten
+%s bloccati da un altro programma: comandi %s disattivati fino alla chiusura	%s in gebruik door een ander programma: opdrachten %s uitgeschakeld tot het afsluiten
+sistema audio non disponibile: %v	audiosysteem niet beschikbaar: %v
+TX MIXER: scheda audio non trovata - controlla la scelta	TX MIXER: geluidskaart niet gevonden - controleer de keuze
+sistema audio non disponibile	audiosysteem niet beschikbaar
+la scheda audio non si apre a %d Hz: %v	de geluidskaart kan niet worden geopend op %d Hz: %v
+la scheda audio non parte: %v	de geluidskaart start niet: %v
+la scheda audio non risponde	de geluidskaart reageert niet
+nessuna porta COM selezionata	geen COM-poort gekozen
+impossibile aprire %s (occupata o inesistente)	kan %s niet openen (bezet of niet aanwezig)
+impossibile attivare la linea su %s	kan de lijn op %s niet activeren
+messaggi WAV con PTT	WAV-berichten met PTT
+Impossibile salvare WavPTT.ini nella cartella del programma: %v	Kan WavPTT.ini niet opslaan in de programmamap: %v
+(scegli)	(kies)
+%s (non presente)	%s (niet aanwezig)
+Compressore off	Compressor uit
+Compressore %d dB	Compressor %d dB
+File WAV...	WAV-bestanden...
+Lingua	Taal
+Colori	Kleuren
+Help	Help
+Pronto - F1..F8 (%s+F1..F8 da altri programmi), Esc interrompe	Gereed - F1..F8 (%s+F1..F8 vanuit andere programma's), Esc onderbreekt
+Memorie WAV (F1 - F8)	WAV-geheugens (F1 - F8)
+Memorie salvate (file copiati nella cartella WAV)	Geheugens opgeslagen (bestanden gekopieerd naar de WAV-map)
+Errore	Fout
+Scegli il file WAV per F%d	Kies het WAV-bestand voor F%d
+File WAV	WAV-bestanden
+F%d: nessun file	F%d: geen bestand
+Ascolto F%d: %s	Beluisteren F%d: %s
+Chiudi	Sluiten
+Pronto - F1..F8 con la finestra attiva, Esc interrompe	Gereed - F1..F8 als het venster actief is, Esc onderbreekt
+TCI: impossibile collegarsi a %s (ExpertSDR acceso e TCI abilitato?)	TCI: kan geen verbinding maken met %s (draait ExpertSDR en is TCI ingeschakeld?)
+TCI: collegamento chiuso	TCI: verbinding gesloten
+TCI: invio non riuscito: %v	TCI: verzenden mislukt: %v
+TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)	TCI: de radio vraagt geen audio (in ExpertSDR moet TCI mogen zenden)
+TCI: la radio ha smesso di chiedere l'audio	TCI: de radio vraagt geen audio meer
+TCI: collegamento interrotto	TCI: verbinding verbroken
+Chiaro	Licht
+Notte	Nacht
+Nero	Zwart
+Blu	Blauw
+Viola	Paars
+Verde	Groen
+Play: ascolto sull'uscita audio predefinita, senza PTT.	Afspelen: beluisteren via de standaard audio-uitgang, zonder PTT.
+(concedi a WavPTT l'accesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilità)	(geef WavPTT toegang in Systeeminstellingen > Privacy en beveiliging > Toegankelijkheid)
+(servono una sessione X11 e nessun altro programma che li usi)	(er is een X11-sessie nodig en geen ander programma mag ze gebruiken)
+(bloccati da un altro programma)	(in gebruik door een ander programma)
