@@ -14,8 +14,11 @@ func RTL() bool {
 	return false
 }
 
+// I segni che si appoggiano a una lettera (vocali, shadda) valgono come arabi o
+// ebraici se sono in quei blocchi: per Unicode la loro scrittura è "ereditata".
 func isR(r rune) bool {
-	return unicode.In(r, unicode.Arabic, unicode.Hebrew) || r == '،' || r == '؛' || r == '؟'
+	return unicode.In(r, unicode.Arabic, unicode.Hebrew) || r == 'ـ' || r == '؛' || r == '؟' ||
+		unicode.IsMark(r) && r >= 0x0590 && r <= 0x06FF
 }
 func isL(r rune) bool {
 	return !isR(r) && (unicode.IsLetter(r) || unicode.IsDigit(r) || unicode.IsMark(r))
@@ -41,62 +44,104 @@ func Vis(s string) string {
 	return strings.Join(lines, "\n")
 }
 
+// pairs: per ogni parentesi o virgoletta la posizione della compagna, -1 se manca.
+func pairs(t []rune) []int {
+	p := make([]int, len(t))
+	var stack []int
+	for i, r := range t {
+		p[i] = -1
+		switch r {
+		case '(', '[', '«':
+			stack = append(stack, i)
+		case ')', ']', '»', '"':
+			for k := len(stack) - 1; k >= 0; k-- {
+				if o := t[stack[k]]; o == mirror[r] || r == '"' && o == '"' {
+					p[i], p[stack[k]] = stack[k], i
+					stack = stack[:k]
+					break
+				}
+			}
+			if r == '"' && p[i] < 0 {
+				stack = append(stack, i)
+			}
+		}
+	}
+	return p
+}
+
+// visLine segue le regole di Unicode (UAX 9) semplificate; i numeri valgono come
+// testo latino, così "3 dB" e "300-2700 Hz" restano interi.
 func visLine(t []rune) string {
 	n := len(t)
-	ltr := make([]bool, n) // caratteri che fanno parte di un tratto da sinistra a destra
+	const L, R, side = 1, 2, 3 // tratto latino, lettera araba o ebraica, segno nel verso della frase
+	cl := make([]int, n)
 	for i, r := range t {
-		ltr[i] = isL(r)
+		switch {
+		case isR(r):
+			cl[i] = R
+		case isL(r):
+			cl[i] = L
+		}
+	}
+	// parentesi e virgolette: le due compagne vanno sempre dalla stessa parte
+	for i, c := range pairs(t) {
+		if c <= i {
+			continue
+		}
+		v := side
+		for k := i - 1; k >= 0; k-- {
+			if cl[k] != 0 {
+				if cl[k] == L {
+					v = L
+				}
+				break
+			}
+		}
+		latin := false
+		for k := i + 1; k < c; k++ {
+			latin = latin || cl[k] == L
+			if cl[k] == R {
+				v = side
+			}
+		}
+		if !latin {
+			v = side
+		}
+		cl[i], cl[c] = v, v
 	}
 	for i := 0; i < n; {
-		if ltr[i] || isR(t[i]) {
+		if cl[i] != 0 {
 			i++
 			continue
 		}
 		j := i
-		for j < n && !ltr[j] && !isR(t[j]) {
+		for j < n && cl[j] == 0 {
 			j++
 		}
-		left, right := i > 0 && ltr[i-1], j < n && ltr[j]
-		if left && right {
-			for k := i; k < j; k++ {
-				ltr[k] = true
-			}
-			i = j
-			continue
-		}
+		left, right := i > 0 && cl[i-1] == L, j < n && cl[j] == L
 		a, b := i, j
-		if left {
-			// parentesi aperta dentro il tratto latino, e segni attaccati (/dev/cu.*)
-			open := 0
-			for k := i - 1; k >= 0 && ltr[k]; k-- {
-				switch t[k] {
-				case '(', '[':
-					open++
-				case ')', ']':
-					open--
+		switch {
+		case left && right:
+			a = j
+		case left: // segni attaccati alla fine (/dev/cu.*)
+			for k := i; k < j && t[k] != ' '; k++ {
+				if strings.ContainsRune("/*+%", t[k]) {
+					a = k + 1
 				}
 			}
-			end := a
-			for k := a; k < j && t[k] != ' '; k++ {
-				if (t[k] == ')' || t[k] == ']') && open > 0 {
-					open--
-					end = k + 1
-				} else if strings.ContainsRune("/*+%", t[k]) {
-					end = k + 1
-				}
-			}
-			for ; a < end; a++ {
-				ltr[a] = true
-			}
-		}
-		if right {
-			for b > a && strings.ContainsRune("/*+-.$", t[b-1]) {
+		case right: // e all'inizio (/dev, $USER)
+			for b > i && strings.ContainsRune("/*+-.$", t[b-1]) {
 				b--
 			}
-			if b < j && (b == 0 || !isR(t[b-1])) {
-				for k := b; k < j; k++ {
-					ltr[k] = true
-				}
+			if b > 0 && cl[b-1] == R {
+				b = j
+			}
+		}
+		for k := i; k < j; k++ {
+			if k < a || k >= b {
+				cl[k] = L
+			} else {
+				cl[k] = side
 			}
 		}
 		i = j
@@ -105,8 +150,8 @@ func visLine(t []rune) string {
 	for i := 0; i < n; {
 		j := i
 		switch {
-		case ltr[i]:
-			for j < n && ltr[j] {
+		case cl[i] == L:
+			for j < n && cl[j] == L {
 				j++
 			}
 			parts = append(parts, string(t[i:j]))
@@ -117,7 +162,7 @@ func visLine(t []rune) string {
 					continue
 				}
 				k := j
-				for k < n && t[k] == ' ' && !ltr[k] {
+				for k < n && t[k] == ' ' && cl[k] == side {
 					k++
 				}
 				if k == j || k == n || !isR(t[k]) {
@@ -128,7 +173,7 @@ func visLine(t []rune) string {
 			parts = append(parts, string(t[i:j]))
 		default:
 			var b []rune
-			for j < n && !ltr[j] && !isR(t[j]) {
+			for j < n && cl[j] == side {
 				r := t[j]
 				if m, ok := mirror[r]; ok {
 					r = m
@@ -175,6 +220,20 @@ func canBreak(a, b rune) bool {
 	return (isCJK(a) || isCJK(b)) && !strings.ContainsRune(noStart, b) && !strings.ContainsRune(noEnd, a) && b != ' '
 }
 
+// beforeUnit: lo spazio in posizione i sta tra un numero e la sua unità (50 ms).
+func beforeUnit(r []rune, i int) bool {
+	if !unicode.IsDigit(r[i-1]) && r[i-1] != 'N' {
+		return false
+	}
+	rest := string(r[i+1:])
+	for _, u := range []string{"ms", "мс", "dB", "Hz", "kHz"} {
+		if strings.HasPrefix(rest, u) {
+			return true
+		}
+	}
+	return false
+}
+
 // Wrap divide un testo in righe larghe al massimo width: agli spazi e, in cinese
 // e giapponese, tra un carattere e l'altro.
 func Wrap(s string, width float32, measure func(string) float32) []string {
@@ -205,7 +264,7 @@ func Wrap(s string, width float32, measure func(string) float32) []string {
 	r := []rune(s)
 	start := 0
 	for i := 1; i <= len(r); i++ {
-		if i == len(r) || r[i] == ' ' && r[i-1] != ' ' || canBreak(r[i-1], r[i]) {
+		if i == len(r) || r[i] == ' ' && r[i-1] != ' ' && !beforeUnit(r, i) || canBreak(r[i-1], r[i]) {
 			add(string(r[start:i]))
 			start = i
 		}

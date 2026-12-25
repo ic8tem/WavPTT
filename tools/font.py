@@ -7,7 +7,7 @@ Servono fontTools e i pacchetti Ubuntu fonts-noto-core e fonts-noto-cjk. Uso:
 Contengono solo ciò che manca al carattere della libreria grafica (che ha già
 latino, greco e cirillico), più lo spazio.
 """
-import io, os, re, subprocess, sys, tempfile
+import os, re, sys, tempfile, unicodedata
 from fontTools import subset
 from fontTools.merge import Merger
 from fontTools.pens.cu2quPen import Cu2QuPen
@@ -36,7 +36,11 @@ def text(code):
 
 
 def own(chars):
-    """Toglie ciò che ha già il carattere della libreria grafica."""
+    """Toglie ciò che ha già il carattere della libreria grafica e aggiunge i segni
+    in cui la composizione può dividere una lettera."""
+    chars = set(chars) | set(unicodedata.normalize('NFD', ''.join(chars)))
+    if 'ำ' in chars:
+        chars |= {'ํ', 'า'}
     return {c for c in map(ord, chars) if c >= 0x530 and not 0x1E00 <= c < 0x2060 and c != 0x2116}
 
 

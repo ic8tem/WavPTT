@@ -1,6 +1,7 @@
 package lang
 
 import (
+	"bytes"
 	"fmt"
 	"go/ast"
 	"go/parser"
@@ -13,7 +14,12 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/go-text/typesetting/di"
+	"github.com/go-text/typesetting/font"
+	"github.com/go-text/typesetting/language"
+	"github.com/go-text/typesetting/shaping"
 	"golang.org/x/image/font/sfnt"
+	"golang.org/x/image/math/fixed"
 )
 
 // testi passati a T/tv con una variabile, che la ricerca nel codice non trova da sola
@@ -206,7 +212,7 @@ func TestLingue(t *testing.T) {
 		// la guida e i messaggi citano pulsanti e menu con lo stesso nome che hanno nella finestra
 		for part, terms := range map[string][]string{
 			"F%d: nessun file assegnato": {"File WAV..."},
-			"Il bottone \"File WAV...":    {"File WAV..."},
+			"Il bottone \"File WAV...":   {"File WAV..."},
 			"attende il Ritardo":         {"Ritardo (ms)"},
 			"Il menu Colori":             {"Colori", "Help", "Chiaro", "Notte", "Nero", "Blu", "Viola", "Verde"},
 			"Il menu Lingua":             {"Lingua", "Colori"},
@@ -268,6 +274,46 @@ func TestFont(t *testing.T) {
 	}
 }
 
+// TestComposizione: composte come fa la libreria grafica, le parole non hanno
+// segni mancanti (la composizione può spezzare un segno in altri, come ำ in tailandese).
+func TestComposizione(t *testing.T) {
+	defer Set("it")
+	for _, l := range Languages {
+		Set(l.Code)
+		words := map[string]bool{}
+		for _, i := range Languages {
+			words[i.Name] = true
+		}
+		for _, v := range cur.Load().m {
+			for _, w := range strings.Fields(v) {
+				words[w] = true
+			}
+		}
+		for _, bold := range []bool{false, true} {
+			n, data := Font(bold)
+			face, err := font.ParseTTF(bytes.NewReader(data))
+			if err != nil {
+				t.Fatal(err)
+			}
+			for w := range words {
+				for _, p := range strings.FieldsFunc(w, func(r rune) bool { return r < 0x0530 || r >= 0x1E00 && r < 0x2060 }) {
+					r := []rune(p)
+					in := shaping.Input{Text: r, RunEnd: len(r), Direction: di.DirectionLTR, Face: face, Size: fixed.I(14), Script: language.LookupScript(r[0])}
+					if isR(r[0]) {
+						in.Direction = di.DirectionRTL
+					}
+					for _, g := range (&shaping.HarfbuzzShaper{}).Shape(in).Glyphs {
+						if g.GlyphID == 0 {
+							t.Errorf("%s: segno mancante componendo %q con %s", l.Code, p, n)
+							break
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
 func TestMancante(t *testing.T) {
 	defer Set("it")
 	Set("sl")
@@ -304,16 +350,21 @@ func TestVis(t *testing.T) {
 	defer Set("it")
 	Set("he")
 	for in, want := range map[string]string{
-		"PTT COM1":              "PTT COM1",
-		"אבג דהו":               "אבג דהו",
-		"אבג.":                  ".|אבג",
-		"אבג 300 דהו":           "דהו| |300| |אבג",
-		"אבג (דה) ו":            "ו| (|דה|) |אבג",
-		"אבג COM1 RTS (x) דהו.": ".|דהו| |COM1 RTS (x)| |אבג",
-		"אבג /dev/cu.*; דהו":    "דהו| ;|/dev/cu.*| |אבג",
-		"אבג (RTS), דה":         "דה| ,(|RTS|) |אבג",
-		"אבג 3 dB":              "3 dB| |אבג",
-		"א\nב":                  "א\nב",
+		"PTT COM1":                  "PTT COM1",
+		"אבג דהו":                   "אבג דהו",
+		"אבג.":                      ".|אבג",
+		"אבג 300 דהו":               "דהו| |300| |אבג",
+		"אבג (דה) ו":                "ו| (|דה|) |אבג",
+		"אבג COM1 RTS (x) דהו.":     ".|דהו| |COM1 RTS (x)| |אבג",
+		"אבג /dev/cu.*; דהו":        "דהו| ;|/dev/cu.*| |אבג",
+		"אבג (RTS), דה":             "דה| ,(|RTS|) |אבג",
+		"مشغّل رسائل WAV":           "WAV| |مشغّل رسائل",
+		"אבג «x» (y z), דה":         "דה| ,(|y z|) «|x|» |אבג",
+		"אבג PTT (x: y; /dev/a...)": "PTT (x: y; /dev/a...)| |אבג",
+		"PTT (x דה)":                "(|דה| |x|) |PTT",
+		"إلى Hz، الضاغط":            "الضاغط| ،|Hz| |إلى",
+		"אבג 3 dB":                  "3 dB| |אבג",
+		"א\nב":                      "א\nב",
 	} {
 		if got := strings.ReplaceAll(Vis(in), lrm, "|"); got != want {
 			t.Errorf("%q: %q invece di %q", in, got, want)
@@ -328,6 +379,9 @@ func TestVis(t *testing.T) {
 func TestWrap(t *testing.T) {
 	m := func(s string) float32 { return float32(len([]rune(s))) }
 	if got := strings.Join(Wrap("uno due tre quattro", 8, m), "|"); got != "uno due|tre|quattro" {
+		t.Error(got)
+	}
+	if got := strings.Join(Wrap("attende 50 ms poi", 11, m), "|"); got != "attende|50 ms poi" {
 		t.Error(got)
 	}
 	if got := strings.Join(Wrap("一二三四、五六", 4, m), "|"); got != "一二三|四、五六" {

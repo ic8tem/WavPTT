@@ -126,10 +126,10 @@ F%d: nessun file	F%d: لا يوجد ملف
 Ascolto F%d: %s	استماع F%d: %s
 Chiudi	إغلاق
 Pronto - F1..F8 con la finestra attiva, Esc interrompe	جاهز - F1..F8 عندما تكون النافذة نشطة، Esc للإيقاف
-TCI: impossibile collegarsi a %s (ExpertSDR acceso e TCI abilitato?)	TCI: تعذر الاتصال بـ %s (هل ExpertSDR يعمل و TCI مفعّل؟)
+TCI: impossibile collegarsi a %s (ExpertSDR acceso e TCI abilitato?)	TCI: تعذر الاتصال بالعنوان %s (هل ExpertSDR يعمل و TCI مفعّل؟)
 TCI: collegamento chiuso	TCI: أُغلق الاتصال
 TCI: invio non riuscito: %v	TCI: فشل الإرسال: %v
-TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)	TCI: الجهاز اللاسلكي لا يطلب الصوت (في ExpertSDR يجب السماح لـ TCI بالإرسال)
+TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)	TCI: الجهاز اللاسلكي لا يطلب الصوت (في ExpertSDR يجب تمكين TCI من الإرسال)
 TCI: la radio ha smesso di chiedere l'audio	TCI: توقف الجهاز اللاسلكي عن طلب الصوت
 TCI: collegamento interrotto	TCI: انقطع الاتصال
 Chiaro	فاتح

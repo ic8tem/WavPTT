@@ -16,6 +16,23 @@ Si scelgono dal menu **Colori**, accanto al bottone Help.
 | ![Viola](docs/bozzetti/viola.png) | ![Verde](docs/bozzetti/verde.png) |
 
 
+## Lingue
+
+Il menu **Lingua**, accanto a Colori, offre 38 lingue: finestre, messaggi e guida. Al primo avvio
+il programma usa la lingua del sistema, se è tra queste, altrimenti l'italiano; la scelta è salvata in `WavPTT.ini`.
+
+I testi sono in `lang/lingue/<codice>.txt`: `testo italiano<TAB>traduzione`, una voce per riga
+(`chiavi.txt` è l'elenco dei testi). Una voce mancante appare in italiano. Dopo aver cambiato un testo:
+
+```
+AGGIORNA=1 go test -run TestChiavi ./lang   # riscrive chiavi.txt
+go test -v ./lang                           # voci mancanti, segnaposto, segni non disegnabili
+python3 tools/font.py                       # se il test segnala segni mancanti nei caratteri
+```
+
+I caratteri per arabo, ebraico, hindi, bengalese, tailandese, cinese, giapponese e coreano
+sono sottoinsiemi di Noto Sans (licenza OFL, `lang/font/OFL.txt`).
+
 ## Scaricare
 
 Le versioni pronte sono nella pagina **Releases** del repository:

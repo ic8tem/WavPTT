@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math"
 	"strings"
 
 	"fyne.io/fyne/v2"
@@ -148,7 +149,8 @@ func (r *helpRenderer) Refresh() {
 	width := func(st fyne.TextStyle) func(string) float32 {
 		return func(s string) float32 { return fyne.MeasureText(lang.Vis(s), size, st).Width }
 	}
-	lineH := fyne.MeasureText("Mg", size, style).Height
+	// posizioni intere: a metà di un pixel il testo viene sfocato
+	lineH := float32(math.Ceil(float64(fyne.MeasureText("Mg", size, style).Height)))
 	rtl := lang.RTL()
 	r.objs = nil
 	y := float32(0)
@@ -159,7 +161,7 @@ func (r *helpRenderer) Refresh() {
 		if rtl {
 			x = helpWidth - x - t.MinSize().Width
 		}
-		t.Move(fyne.NewPos(x, y))
+		t.Move(fyne.NewPos(float32(math.Round(float64(x))), y))
 		t.Resize(t.MinSize())
 		r.objs = append(r.objs, t)
 	}
