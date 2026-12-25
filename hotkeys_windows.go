@@ -6,4 +6,5 @@ var hotkeyMods = []hotkey.Modifier{hotkey.ModCtrl, hotkey.ModAlt}
 
 const hotkeyLabel = "Ctrl+Alt"
 
-const hotkeyHint = " (bloccati da un altro programma)"
+// tradotto dove viene mostrato
+const hotkeyHint = "(bloccati da un altro programma)"

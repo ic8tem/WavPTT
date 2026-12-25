@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"sync/atomic"
 	"time"
+
+	"wavptt/lang"
 )
 
 // Stato mostrato nella riga di stato.
@@ -62,13 +64,13 @@ func (e *Engine) Enqueue(i int) bool {
 	}
 	c := e.Cfg()
 	if c.Memories[i] == "" {
-		e.Status(StatusError, fmt.Sprintf("F%d: nessun file assegnato (usa il bottone File WAV...)", i+1))
+		e.Status(StatusError, lang.F("F%d: nessun file assegnato (usa il bottone File WAV...)", i+1))
 		return false
 	}
 	select {
 	case e.queue <- i:
 		if e.busy.Load() {
-			e.Status(StatusTX, fmt.Sprintf("TX in corso - in coda: %d", len(e.queue)))
+			e.Status(StatusTX, lang.F("TX in corso - in coda: %d", len(e.queue)))
 		}
 		return true
 	default:
@@ -122,7 +124,7 @@ func (e *Engine) Run() {
 		case c.UseDTR:
 			line = "DTR"
 		}
-		e.Status(StatusTX, fmt.Sprintf("PTT %s %s attivo - attesa %d ms", where, line, c.DelayMs))
+		e.Status(StatusTX, lang.F("PTT %s %s attivo - attesa %d ms", where, line, c.DelayMs))
 		deadline := time.Now().Add(time.Duration(ClampDelay(c.DelayMs)) * time.Millisecond)
 		for time.Now().Before(deadline) && !e.stop.Load() {
 			time.Sleep(time.Millisecond)
@@ -136,7 +138,7 @@ func (e *Engine) Run() {
 				break
 			}
 			e.Playing(cur)
-			e.Status(StatusTX, fmt.Sprintf("TX  F%d  %s   (%s %s)   in coda: %d", cur+1,
+			e.Status(StatusTX, lang.F("TX  F%d  %s   (%s %s)   in coda: %d", cur+1,
 				filepath.Base(e.Store.Abs(c.Memories[cur])), where, line, len(e.queue)))
 			if err := tx.Play(pcm, e.stop.Load); err != nil {
 				lastErr = fmt.Sprintf("F%d: %v", cur+1, err)
@@ -154,7 +156,7 @@ func (e *Engine) Run() {
 					break cycle
 				}
 				e.Playing(-1)
-				e.Status(StatusTX, fmt.Sprintf("TX - pausa %d ms, poi F%d", e.Gap.Milliseconds(), next+1))
+				e.Status(StatusTX, lang.F("TX - pausa %d ms, poi F%d", e.Gap.Milliseconds(), next+1))
 				t0 := time.Now()
 				c2 := e.Cfg()
 				p2, err := e.Load(e.Store.Abs(c2.Memories[next]), c2)
@@ -181,9 +183,9 @@ func (e *Engine) Run() {
 		case lastErr != "":
 			e.Status(StatusError, lastErr)
 		case stopped:
-			e.Status(StatusNormal, "Trasmissione interrotta (Esc) - PTT rilasciato")
+			e.Status(StatusNormal, lang.T("Trasmissione interrotta (Esc) - PTT rilasciato"))
 		default:
-			e.Status(StatusNormal, "Pronto - PTT rilasciato")
+			e.Status(StatusNormal, lang.T("Pronto - PTT rilasciato"))
 		}
 	}
 }

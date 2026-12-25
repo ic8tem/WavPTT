@@ -7,6 +7,8 @@ import (
 	"time"
 
 	"golang.design/x/hotkey"
+
+	"wavptt/lang"
 )
 
 var fKeys = []hotkey.Key{hotkey.KeyF1, hotkey.KeyF2, hotkey.KeyF3, hotkey.KeyF4,
@@ -14,8 +16,8 @@ var fKeys = []hotkey.Key{hotkey.KeyF1, hotkey.KeyF2, hotkey.KeyF3, hotkey.KeyF4,
 
 // registerGlobalHotkeys registra Ctrl+Alt+F1..F8 (su Mac Ctrl+Option+F1..F8).
 // Se anche una sola combinazione non è disponibile le libera tutte e
-// restituisce il testo dell'avviso: i comandi restano disattivati fino alla chiusura.
-func registerGlobalHotkeys(fire func(i int)) (release func(), warn string) {
+// restituisce la funzione che dà il testo dell'avviso: i comandi restano disattivati fino alla chiusura.
+func registerGlobalHotkeys(fire func(i int)) (release func(), warn func() string) {
 	var ok []*hotkey.Hotkey
 	var busy []string
 	for i, k := range fKeys {
@@ -38,15 +40,19 @@ func registerGlobalHotkeys(fire func(i int)) (release func(), warn string) {
 	}
 	if len(busy) == len(fKeys) {
 		release()
-		return func() {}, "comandi " + hotkeyLabel + "+F1..F8 non disponibili su questo computer" + hotkeyHint +
-			": restano disattivati fino alla chiusura"
+		return func() {}, func() string {
+			return lang.F("comandi %s+F1..F8 non disponibili su questo computer %s: restano disattivati fino alla chiusura",
+				hotkeyLabel, lang.T(hotkeyHint))
+		}
 	}
 	if len(busy) > 0 {
 		release()
-		return func() {}, hotkeyLabel + "+" + strings.Join(busy, ", ") +
-			" bloccati da un altro programma: comandi " + hotkeyLabel + " disattivati fino alla chiusura"
+		return func() {}, func() string {
+			return lang.F("%s bloccati da un altro programma: comandi %s disattivati fino alla chiusura",
+				hotkeyLabel+"+"+strings.Join(busy, ", "), hotkeyLabel)
+		}
 	}
-	return release, ""
+	return release, nil
 }
 
 func registerWithTimeout(hk *hotkey.Hotkey) error {

@@ -22,10 +22,10 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: ${{ env.GO_VERSION }}
-      - name: Test (audio, filtri, compressore, INI, coda PTT)
+      - name: Test (audio, filtri, compressore, INI, coda PTT, lingue)
         run: |
           go mod tidy
-          go test -count=1 -v ./core/ ./tci/
+          go test -count=1 -v ./core/ ./tci/ ./lang/
 
   windows:
     name: Windows

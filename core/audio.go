@@ -2,11 +2,11 @@ package core
 
 import (
 	"encoding/binary"
-	"errors"
-	"fmt"
 	"math"
 	"os"
 	"path/filepath"
+
+	"wavptt/lang"
 )
 
 // WavData: file WAV in memoria (formato WAVEFORMATEX + campioni).
@@ -26,10 +26,10 @@ type PCM struct {
 func LoadWav(path string) (*WavData, error) {
 	b, err := os.ReadFile(path)
 	if err != nil {
-		return nil, fmt.Errorf("impossibile leggere %s", filepath.Base(path))
+		return nil, lang.Errorf("impossibile leggere %s", filepath.Base(path))
 	}
 	if len(b) < 12 || string(b[0:4]) != "RIFF" || string(b[8:12]) != "WAVE" {
-		return nil, fmt.Errorf("%s non è un file WAV valido", filepath.Base(path))
+		return nil, lang.Errorf("%s non è un file WAV valido", filepath.Base(path))
 	}
 	var fmtChunk, dataChunk []byte
 	pos := 12
@@ -53,7 +53,7 @@ func LoadWav(path string) (*WavData, error) {
 		}
 	}
 	if len(fmtChunk) < 16 || dataChunk == nil {
-		return nil, fmt.Errorf("%s: formato WAV non riconosciuto", filepath.Base(path))
+		return nil, lang.Errorf("%s: formato WAV non riconosciuto", filepath.Base(path))
 	}
 	f := make([]byte, len(fmtChunk))
 	copy(f, fmtChunk)
@@ -66,7 +66,7 @@ func LoadWav(path string) (*WavData, error) {
 		d = d[:len(d)-len(d)%blockAlign]
 	}
 	if len(d) == 0 {
-		return nil, fmt.Errorf("%s non contiene audio", filepath.Base(path))
+		return nil, lang.Errorf("%s non contiene audio", filepath.Base(path))
 	}
 	return &WavData{Format: f, Data: d}, nil
 }
@@ -85,11 +85,11 @@ func decode(wv *WavData) ([][]float64, int, error) {
 		tag = binary.LittleEndian.Uint16(f[24:26]) // sottoformato
 	}
 	if ch < 1 || ch > 8 || rate < 1000 || rate > 384000 {
-		return nil, 0, errors.New("formato WAV non gestito")
+		return nil, 0, lang.Errorf("formato WAV non gestito")
 	}
 	bps := bits / 8
 	if bps < 1 || (tag != 1 && tag != 3) || (tag == 3 && bps != 4 && bps != 8) || (tag == 1 && bps > 4) {
-		return nil, 0, fmt.Errorf("formato WAV non gestito (tipo %d, %d bit)", tag, bits)
+		return nil, 0, lang.Errorf("formato WAV non gestito (tipo %d, %d bit)", tag, bits)
 	}
 	n := len(wv.Data) / (bps * ch)
 	out := make([][]float64, ch)
@@ -224,7 +224,7 @@ func Prepare(wv *WavData, rate int, o ProcOpts) (*PCM, error) {
 	ch := len(chans)
 	n := len(chans[0])
 	if n == 0 {
-		return nil, errors.New("audio vuoto")
+		return nil, lang.Errorf("audio vuoto")
 	}
 	data := make([]byte, n*ch*2)
 	for i := 0; i < n; i++ {

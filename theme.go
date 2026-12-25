@@ -10,6 +10,8 @@ import (
 	"fyne.io/fyne/v2/driver/desktop"
 	"fyne.io/fyne/v2/theme"
 	"fyne.io/fyne/v2/widget"
+
+	"wavptt/lang"
 )
 
 // ---------------------------------------------------------------- schemi di colore
@@ -156,7 +158,29 @@ func (wavTheme) Color(n fyne.ThemeColorName, _ fyne.ThemeVariant) color.Color {
 	return theme.DefaultTheme().Color(n, v)
 }
 
-func (wavTheme) Font(s fyne.TextStyle) fyne.Resource     { return theme.DefaultTheme().Font(s) }
+// Font: il carattere aggiuntivo della lingua in uso; per ogni segno che non contiene
+// (latino, greco, cirillico) Fyne passa da solo al proprio carattere.
+func (wavTheme) Font(s fyne.TextStyle) fyne.Resource {
+	if s.Monospace || s.Symbol {
+		return theme.DefaultTheme().Font(s)
+	}
+	name, data := lang.Font(s.Bold)
+	if len(data) == 0 {
+		return theme.DefaultTheme().Font(s)
+	}
+	fontMu.Lock()
+	defer fontMu.Unlock()
+	if fonts[name] == nil {
+		fonts[name] = fyne.NewStaticResource(name, data)
+	}
+	return fonts[name]
+}
+
+var (
+	fontMu sync.Mutex
+	fonts  = map[string]fyne.Resource{}
+)
+
 func (wavTheme) Icon(n fyne.ThemeIconName) fyne.Resource { return theme.DefaultTheme().Icon(n) }
 
 func (wavTheme) Size(n fyne.ThemeSizeName) float32 {

@@ -7,4 +7,5 @@ var hotkeyMods = []hotkey.Modifier{hotkey.ModCtrl, hotkey.ModOption}
 
 const hotkeyLabel = "Ctrl+Option"
 
-const hotkeyHint = " (concedi a WavPTT l'accesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilità)"
+// tradotto dove viene mostrato
+const hotkeyHint = "(concedi a WavPTT l'accesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilità)"

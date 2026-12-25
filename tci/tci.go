@@ -12,7 +12,6 @@ package tci
 
 import (
 	"encoding/binary"
-	"errors"
 	"fmt"
 	"math"
 	"strings"
@@ -20,6 +19,8 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
+
+	"wavptt/lang"
 )
 
 const (
@@ -51,7 +52,7 @@ func Dial(addr string, rate int) (*Conn, error) {
 	d := websocket.Dialer{HandshakeTimeout: 3 * time.Second}
 	ws, _, err := d.Dial("ws://"+addr, nil)
 	if err != nil {
-		return nil, fmt.Errorf("TCI: impossibile collegarsi a %s (ExpertSDR acceso e TCI abilitato?)", addr)
+		return nil, lang.Errorf("TCI: impossibile collegarsi a %s (ExpertSDR acceso e TCI abilitato?)", addr)
 	}
 	c := &Conn{ws: ws, done: make(chan struct{}), rateSeen: make(chan struct{})}
 	ready := make(chan struct{})
@@ -80,7 +81,7 @@ func (c *Conn) lastErr() error {
 	if c.err != nil {
 		return c.err
 	}
-	return errors.New("TCI: collegamento chiuso")
+	return lang.Errorf("TCI: collegamento chiuso")
 }
 
 // Send manda un comando testuale.
@@ -89,7 +90,7 @@ func (c *Conn) Send(cmd string) error {
 	defer c.wmu.Unlock()
 	_ = c.ws.SetWriteDeadline(time.Now().Add(2 * time.Second))
 	if err := c.ws.WriteMessage(websocket.TextMessage, []byte(cmd)); err != nil {
-		return fmt.Errorf("TCI: invio non riuscito: %v", err)
+		return lang.Errorf("TCI: invio non riuscito: %v", err)
 	}
 	return nil
 }
@@ -130,7 +131,7 @@ func (c *Conn) WaitRate(timeout time.Duration) (int, error) {
 	case <-c.done:
 		return 0, c.lastErr()
 	case <-time.After(timeout):
-		return 0, errors.New("TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)")
+		return 0, lang.Errorf("TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)")
 	}
 }
 
@@ -158,7 +159,7 @@ func (c *Conn) Play(samples []float32, stop func() bool) error {
 			return c.lastErr()
 		case <-limit:
 			c.clearAudio()
-			return errors.New("TCI: la radio ha smesso di chiedere l'audio")
+			return lang.Errorf("TCI: la radio ha smesso di chiedere l'audio")
 		case <-time.After(5 * time.Millisecond):
 			if stop() {
 				c.clearAudio()
@@ -182,7 +183,7 @@ func (c *Conn) readLoop(ready chan struct{}) {
 		if err != nil {
 			c.mu.Lock()
 			if c.err == nil {
-				c.err = errors.New("TCI: collegamento interrotto")
+				c.err = lang.Errorf("TCI: collegamento interrotto")
 			}
 			c.mu.Unlock()
 			return

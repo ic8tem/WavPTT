@@ -7,4 +7,5 @@ var hotkeyMods = []hotkey.Modifier{hotkey.ModCtrl, hotkey.Mod1}
 
 const hotkeyLabel = "Ctrl+Alt"
 
-const hotkeyHint = " (servono una sessione X11 e nessun altro programma che li usi)"
+// tradotto dove viene mostrato
+const hotkeyHint = "(servono una sessione X11 e nessun altro programma che li usi)"

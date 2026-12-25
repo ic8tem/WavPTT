@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+
+	"wavptt/lang"
 )
 
 // Tutti i dati stanno nella cartella del programma: WavPTT.ini e sottocartella WAV.
@@ -21,6 +23,7 @@ type Config struct {
 	UseTCI     bool   // PTT e audio tramite TCI (SunSDR / ExpertSDR) invece di porta seriale e scheda audio
 	TCIAddr    string // host:porta del server TCI
 	Theme      string // schema di colore
+	Lang       string // codice della lingua scelta ("" = quella del sistema)
 	DelayMs    int
 	Volume     int       // posizione del cursore 0..100 (logaritmico)
 	FilterMode int       // 0 nessuno, 1 = 300-2700 Hz, 2 = 500-2400 Hz, 3 = 500-2100 Hz
@@ -123,6 +126,8 @@ func (s Store) Load() Config {
 				if v != "" {
 					c.Theme = v
 				}
+			case "lingua":
+				c.Lang = v
 			case "ritardoms":
 				if n, err := strconv.Atoi(v); err == nil {
 					c.DelayMs = ClampDelay(n)
@@ -172,6 +177,7 @@ func (s Store) Save(c Config) error {
 	}
 	fmt.Fprintf(&b, "TCI=%s\r\n", c.TCIAddr)
 	fmt.Fprintf(&b, "Colori=%s\r\n", c.Theme)
+	fmt.Fprintf(&b, "Lingua=%s\r\n", c.Lang)
 	fmt.Fprintf(&b, "RitardoMs=%d\r\n", ClampDelay(c.DelayMs))
 	fmt.Fprintf(&b, "Volume=%d\r\n", c.Volume)
 	fmt.Fprintf(&b, "Filtro=%d\r\n", c.FilterMode)
@@ -233,7 +239,7 @@ func (s Store) Import(src [8]string) ([8]string, error) {
 			continue
 		}
 		if err := os.MkdirAll(dir, 0755); err != nil {
-			return out, fmt.Errorf("impossibile creare la cartella WAV: %v", err)
+			return out, lang.Errorf("impossibile creare la cartella WAV: %v", err)
 		}
 		name := filepath.Base(abs)
 		ext := filepath.Ext(name)
@@ -247,10 +253,10 @@ func (s Store) Import(src [8]string) ([8]string, error) {
 		}
 		data, err := os.ReadFile(abs)
 		if err != nil {
-			return out, fmt.Errorf("impossibile leggere %s", filepath.Base(abs))
+			return out, lang.Errorf("impossibile leggere %s", filepath.Base(abs))
 		}
 		if err := os.WriteFile(filepath.Join(dir, name), data, 0644); err != nil {
-			return out, fmt.Errorf("impossibile copiare %s nella cartella WAV", name)
+			return out, lang.Errorf("impossibile copiare %s nella cartella WAV", name)
 		}
 		used[strings.ToLower(name)] = strings.ToLower(abs)
 		out[i] = "WAV/" + name

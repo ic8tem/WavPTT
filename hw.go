@@ -2,7 +2,6 @@ package main
 
 import (
 	"encoding/binary"
-	"errors"
 	"fmt"
 	"runtime"
 	"sort"
@@ -16,6 +15,7 @@ import (
 	"go.bug.st/serial"
 
 	"wavptt/core"
+	"wavptt/lang"
 	"wavptt/tci"
 )
 
@@ -33,7 +33,7 @@ func newHW() (*hw, error) {
 	}
 	ctx, err := malgo.InitContext(backends, malgo.ContextConfig{}, nil)
 	if err != nil {
-		return nil, fmt.Errorf("sistema audio non disponibile: %v", err)
+		return nil, lang.Errorf("sistema audio non disponibile: %v", err)
 	}
 	return &hw{ctx: ctx}, nil
 }
@@ -81,7 +81,7 @@ func (h *hw) DeviceNames() []string {
 // quando l'audio è uscito dalla scheda oppure quando stop() diventa vero.
 func (h *hw) Play(pcm *core.PCM, device string, stop func() bool) error {
 	if pcm == nil || len(pcm.Data) == 0 {
-		return errors.New("audio vuoto")
+		return lang.Errorf("audio vuoto")
 	}
 	cfg := malgo.DefaultDeviceConfig(malgo.Playback)
 	cfg.Playback.Format = malgo.FormatS16
@@ -100,7 +100,7 @@ func (h *hw) Play(pcm *core.PCM, device string, stop func() bool) error {
 			}
 		}
 		if !found {
-			return errors.New("TX MIXER: scheda audio non trovata - controlla la scelta")
+			return lang.Errorf("TX MIXER: scheda audio non trovata - controlla la scelta")
 		}
 	}
 
@@ -142,21 +142,21 @@ func (h *hw) Play(pcm *core.PCM, device string, stop func() bool) error {
 	ctx := h.ctx
 	h.mu.Unlock()
 	if ctx == nil {
-		return errors.New("sistema audio non disponibile")
+		return lang.Errorf("sistema audio non disponibile")
 	}
 	dev, err := malgo.InitDevice(ctx.Context, cfg, malgo.DeviceCallbacks{Data: onData})
 	if err != nil {
-		return fmt.Errorf("la scheda audio non si apre a %d Hz: %v", pcm.Rate, err)
+		return lang.Errorf("la scheda audio non si apre a %d Hz: %v", pcm.Rate, err)
 	}
 	defer dev.Uninit()
 	if err := dev.Start(); err != nil {
-		return fmt.Errorf("la scheda audio non parte: %v", err)
+		return lang.Errorf("la scheda audio non parte: %v", err)
 	}
 	dur := time.Duration(len(pcm.Data)/bpf) * time.Second / time.Duration(pcm.Rate)
 	select {
 	case <-done:
 	case <-time.After(dur + 3*time.Second):
-		return errors.New("la scheda audio non risponde")
+		return lang.Errorf("la scheda audio non risponde")
 	}
 	return nil
 }
@@ -229,14 +229,14 @@ func (h *hw) PTTOn(c core.Config) (core.Transmission, error) {
 // serialPTT apre la porta seriale con RTS e DTR bassi, poi alza la linea scelta.
 func (h *hw) serialPTT(port string, useDTR bool) (func(), error) {
 	if port == "" {
-		return nil, errors.New("nessuna porta COM selezionata")
+		return nil, lang.Errorf("nessuna porta COM selezionata")
 	}
 	p, err := serial.Open(port, &serial.Mode{
 		BaudRate:          9600,
 		InitialStatusBits: &serial.ModemOutputBits{RTS: false, DTR: false},
 	})
 	if err != nil {
-		return nil, fmt.Errorf("impossibile aprire %s (occupata o inesistente)", port)
+		return nil, lang.Errorf("impossibile aprire %s (occupata o inesistente)", port)
 	}
 	if useDTR {
 		_ = p.SetRTS(false)
@@ -247,7 +247,7 @@ func (h *hw) serialPTT(port string, useDTR bool) (func(), error) {
 	}
 	if err != nil {
 		p.Close()
-		return nil, fmt.Errorf("impossibile attivare la linea su %s", port)
+		return nil, lang.Errorf("impossibile attivare la linea su %s", port)
 	}
 	return func() {
 		if useDTR {
