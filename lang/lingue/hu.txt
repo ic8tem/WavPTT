@@ -52,7 +52,7 @@ audio senza filtro passa banda	hang sáváteresztő szűrő nélkül
 passa banda per la SSB "normale"	sáváteresztő a „normál” SSB-hez
 passa banda piu' stretto, voce piu' penetrante	keskenyebb sáváteresztő, áthatóbb hang
 passa banda ancora piu' stretto, per segnali deboli	még keskenyebb sáváteresztő, gyenge jelekhez
-I filtri sono Butterworth del 4 ordine su entrambi i lati.	A szűrők mindkét oldalon negyedrendű (4) Butterworth-szűrők.
+I filtri sono Butterworth del 4 ordine su entrambi i lati.	A szűrők mindkét oldalon 4. rendű Butterworth-szűrők.
 COMPRESSORE (menu a tendina: off oppure da 3 a 13 dB, a scatti di 1 dB)	KOMPRESSZOR (legördülő menü: ki, vagy 3-tól 13 dB-ig 1 dB-es lépésekben)
 Con N dB scelti, i picchi piu' forti del messaggio vengono ridotti di N dB (rapporto 2:1, soglia 2N dB sotto il picco, attacco 5 ms, rilascio 150 ms) e poi si recuperano N dB: i picchi restano allo stesso livello, le parti deboli salgono fino a N dB.	N dB választásakor az üzenet legerősebb csúcsai N dB-lel csökkennek (arány 2:1, küszöb 2N dB-lel a csúcs alatt, felfutás 5 ms, elengedés 150 ms), majd N dB visszanyerés következik: a csúcsok ugyanazon a szinten maradnak, a halk részek legfeljebb N dB-lel emelkednek.
 SCHEMA DI LAVORAZIONE	A FELDOLGOZÁS MENETE

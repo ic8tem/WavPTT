@@ -1,0 +1,144 @@
+# WavPTT - Türkçe
+impossibile leggere %s	%s okunamıyor
+%s non è un file WAV valido	%s geçerli bir WAV dosyası değil
+%s: formato WAV non riconosciuto	%s: WAV biçimi tanınmadı
+%s non contiene audio	%s ses içermiyor
+formato WAV non gestito	desteklenmeyen WAV biçimi
+formato WAV non gestito (tipo %d, %d bit)	desteklenmeyen WAV biçimi (tür %d, %d bit)
+audio vuoto	boş ses
+impossibile creare la cartella WAV: %v	WAV klasörü oluşturulamıyor: %v
+impossibile copiare %s nella cartella WAV	%s WAV klasörüne kopyalanamıyor
+F%d: nessun file assegnato (usa il bottone File WAV...)	F%d: dosya atanmamış ("WAV dosyaları..." düğmesini kullanın)
+TX in corso - in coda: %d	TX sürüyor - kuyrukta: %d
+PTT %s %s attivo - attesa %d ms	PTT %s %s açık - %d ms bekleniyor
+TX  F%d  %s   (%s %s)   in coda: %d	TX  F%d  %s   (%s %s)   kuyrukta: %d
+TX - pausa %d ms, poi F%d	TX - %d ms ara, sonra F%d
+Trasmissione interrotta (Esc) - PTT rilasciato	Gönderme kesildi (Esc) - PTT bırakıldı
+Pronto - PTT rilasciato	Hazır - PTT bırakıldı
+WavPTT - riproduttore di messaggi WAV con PTT su porta seriale\nper Windows, Mac e Linux	WavPTT - seri port üzerinden PTT ile WAV mesajı oynatıcı\nWindows, Mac ve Linux için
+COME FUNZIONA	NASIL ÇALIŞIR
+Quando premi una memoria (bottoni F1...F8 o tasti F1...F8), il programma:	Bir belleğe bastığınızda (F1...F8 düğmeleri veya F1...F8 tuşları) program:
+apre la porta scelta nel menu PTT (oppure si collega alla radio tramite TCI, vedi sotto);	PTT menüsünde seçilen portu açar (veya TCI ile telsize bağlanır, aşağıya bakın);
+porta allo stato alto (attivo) la linea scelta, RTS oppure DTR; l'altra linea resta bassa;	seçilen hattı, RTS veya DTR, yüksek (etkin) duruma getirir; diğer hat düşük kalır;
+attende il Ritardo (ms) impostato (da 0 a 300 ms);	ayarlanan Gecikme (ms) süresini bekler (0 ile 300 ms arası);
+riproduce il file WAV della memoria sulla scheda audio TX MIXER;	belleğin WAV dosyasını TX MIXER ses kartında çalar;
+a fine file abbassa la linea e chiude la porta.	dosyanın sonunda hattı düşürür ve portu kapatır.
+TASTI	TUŞLAR
+memoria, con la finestra di WavPTT attiva	bellek, WavPTT penceresi etkinken
+memoria, anche quando lavori in altri programmi (su Mac: Ctrl+Option+F1...F8)	bellek, başka programlarda çalışırken bile (Mac'te: Ctrl+Option+F1...F8)
+interrompe la trasmissione e rilascia il PTT (con la finestra di WavPTT attiva)	göndermeyi keser ve PTT'yi bırakır (WavPTT penceresi etkinken)
+Se all'avvio anche una sola combinazione Ctrl+Alt+F1...F8 e' gia' usata da un altro programma, compare un avviso rosso lampeggiante e tutti i comandi Ctrl+Alt restano disattivati fino alla chiusura.	Başlangıçta Ctrl+Alt+F1...F8 birleşimlerinden biri bile başka bir program tarafından kullanılıyorsa yanıp sönen kırmızı bir uyarı görünür ve tüm Ctrl+Alt komutları kapanışa kadar devre dışı kalır.
+Mac: i tasti globali richiedono il permesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilita'. Se i tasti F1...F8 comandano luminosita' e volume, premili insieme al tasto fn.	Mac: genel tuşlar Sistem Ayarları > Gizlilik ve Güvenlik > Erişilebilirlik bölümünde izin gerektirir. F1...F8 tuşları parlaklığı ve ses düzeyini denetliyorsa bunlara fn tuşuyla birlikte basın.
+Linux: i tasti globali funzionano nelle sessioni X11 (non Wayland).	Linux: genel tuşlar X11 oturumlarında çalışır (Wayland'da değil).
+PIU' MEMORIE IN FILA	ART ARDA BİRKAÇ BELLEK
+Se premi altre memorie mentre una sta suonando, vengono messe in coda nell'ordine in cui le premi. Finita una, il programma attende 50 ms e fa partire la successiva, senza rilasciare il PTT. Il PTT si rilascia solo alla fine dell'ultima memoria in coda.	Biri çalarken başka belleklere basarsanız, bastığınız sırayla kuyruğa alınırlar. Biri bitince program 50 ms bekler ve PTT'yi bırakmadan sonrakini başlatır. PTT ancak kuyruktaki son belleğin sonunda bırakılır.
+ASSEGNARE I FILE WAV	WAV DOSYALARINI ATAMA
+Il bottone "File WAV..." apre la finestra delle memorie:	"WAV dosyaları..." düğmesi bellekler penceresini açar:
+sceglie il file WAV per quella memoria	o bellek için WAV dosyasını seçer
+Play	Çal
+ascolto di prova sull'uscita audio predefinita del computer, senza attivare il PTT (con filtro, compressore e volume)	bilgisayarın varsayılan ses çıkışında, PTT açılmadan deneme dinlemesi (filtre, kompresör ve ses düzeyi ile)
+Stop	Durdur
+ferma l'ascolto di prova	deneme dinlemesini durdurur
+Salva	Kaydet
+copia i file scelti nella sottocartella WAV, accanto al programma, e salva le memorie	seçilen dosyaları programın yanındaki WAV alt klasörüne kopyalar ve bellekleri kaydeder
+Annulla	İptal
+chiude senza salvare	kaydetmeden kapatır
+AUDIO	SES
+Windows: la scheda audio viene usata tramite il driver MME.	Windows: ses kartı MME sürücüsü üzerinden kullanılır.
+La scheda viene impegnata sempre a 8000 campioni al secondo (16 bit). I file WAV con frequenza diversa vengono convertiti a 8000 Hz prima di partire; la conversione taglia le frequenze sopra circa 3,8 kHz.	Kart her zaman saniyede 8000 örnekle (16 bit) açılır. Farklı örnekleme hızındaki WAV dosyaları başlamadan önce 8000 Hz'e dönüştürülür; dönüştürme yaklaşık 3,8 kHz üzerindeki frekansları keser.
+FILTRO (menu a tendina accanto al cursore del volume)	FİLTRE (ses düzeyi sürgüsünün yanındaki açılır menü)
+Nessun filtro	Filtre yok
+audio senza filtro passa banda	bant geçiren filtre olmadan ses
+passa banda per la SSB "normale"	"normal" SSB için bant geçiren
+passa banda piu' stretto, voce piu' penetrante	daha dar bant geçiren, daha delici ses
+passa banda ancora piu' stretto, per segnali deboli	daha da dar bant geçiren, zayıf sinyaller için
+I filtri sono Butterworth del 4 ordine su entrambi i lati.	Filtreler her iki tarafta 4. dereceden Butterworth'tür.
+COMPRESSORE (menu a tendina: off oppure da 3 a 13 dB, a scatti di 1 dB)	KOMPRESÖR (açılır menü: kapalı veya 1 dB adımlarla 3 ile 13 dB arası)
+Con N dB scelti, i picchi piu' forti del messaggio vengono ridotti di N dB (rapporto 2:1, soglia 2N dB sotto il picco, attacco 5 ms, rilascio 150 ms) e poi si recuperano N dB: i picchi restano allo stesso livello, le parti deboli salgono fino a N dB.	N dB seçildiğinde mesajın en güçlü tepeleri N dB azaltılır (oran 2:1, eşik tepenin 2N dB altında, atak 5 ms, bırakma 150 ms), sonra N dB geri kazanılır: tepeler aynı düzeyde kalır, zayıf kısımlar en çok N dB yükselir.
+SCHEMA DI LAVORAZIONE	İŞLEME ZİNCİRİ
+Conversione a 8000 Hz, compressore, filtro, amplificazione (VOLUME), limitazione dei picchi.	8000 Hz'e dönüştürme, kompresör, filtre, yükseltme (SES DÜZEYİ), tepe sınırlama.
+IMPOSTAZIONI	AYARLAR
+scheda audio di uscita verso il trasmettitore	vericiye giden çıkış ses kartı
+VOLUME	SES DÜZEYİ
+livello del file WAV verso la scheda audio. Il cursore ha andamento logaritmico e a ogni avvio parte dal massimo: a sinistra (0) silenzio, poco dopo il livello originale, a destra il massimo (circa 1000 volte). Vale anche per il Play di prova. Il nuovo livello si applica dalla memoria successiva; se il segnale distorce (suono "rotto"), abbassalo.	WAV dosyasının ses kartına giden düzeyi. Sürgü logaritmiktir ve her başlangıçta en yüksekten başlar: solda (0) sessizlik, hemen sonrasında özgün düzey, sağda en yüksek (yaklaşık 1000 kat). Deneme dinlemesi için de geçerlidir. Yeni düzey bir sonraki bellekten itibaren uygulanır; sinyal bozuluyorsa ("kırık" ses) düzeyi azaltın.
+Filtro	Filtre
+passa banda sull'audio emesso	gönderilen seste bant geçiren
+Compressore	Kompresör
+compressione sull'audio emesso: off oppure 3...13 dB	gönderilen sesin sıkıştırılması: kapalı veya 3...13 dB
+porta seriale che comanda il PTT (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)	PTT'yi denetleyen seri port (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)
+linea della porta usata per il PTT, oppure TCI	PTT için kullanılan port hattı veya TCI
+Ritardo (ms)	Gecikme (ms)
+attesa tra PTT attivo e inizio dell'audio (0-300)	PTT açılması ile sesin başlaması arasındaki bekleme (0-300)
+I menu TX MIXER e PTT si aggiornano ogni volta che li apri, quindi un'interfaccia USB collegata dopo l'avvio compare nell'elenco.	TX MIXER ve PTT menüleri her açtığınızda yenilenir; bu nedenle başlangıçtan sonra takılan bir USB arabirimi listede görünür.
+Linux: per usare la porta seriale l'utente deve far parte del gruppo "dialout" (sudo usermod -aG dialout $USER, poi rientrare).	Linux: seri portu kullanmak için kullanıcının "dialout" grubunda olması gerekir (sudo usermod -aG dialout $USER, sonra yeniden oturum açın).
+PTT E AUDIO TRAMITE TCI (SunSDR / ExpertSDR e programmi compatibili)	TCI İLE PTT VE SES (SunSDR / ExpertSDR ve uyumlu programlar)
+Scegli TCI accanto a RTS e DTR: al posto della porta seriale compare l'indirizzo del server TCI, nella forma host:porta.	RTS ve DTR'nin yanındaki TCI'yı seçin: seri portun yerinde sunucu:port biçiminde TCI sunucusunun adresi görünür.
+127.0.0.1:40001  (valore iniziale)	127.0.0.1:40001  (başlangıç değeri)
+AetherSDR, Thetis e altri	AetherSDR, Thetis ve diğerleri
+di solito porta 50001	genellikle port 50001
+Se la radio e' su un altro computer, scrivi il suo indirizzo di rete (per esempio 192.168.1.20:40001).	Telsiz başka bir bilgisayardaysa onun ağ adresini yazın (örneğin 192.168.1.20:40001).
+Con TCI il programma:	TCI ile program:
+si collega alla radio e attiva la trasmissione con "trx" e sorgente audio TCI;	telsize bağlanır ve "trx" komutu ile TCI ses kaynağını kullanarak göndermeyi başlatır;
+attende il Ritardo (ms) mandando silenzio;	sessizlik göndererek Gecikme (ms) süresini bekler;
+manda il file WAV alla radio attraverso il TCI, lavorato come sempre (8000 Hz, compressore, filtro, volume);	WAV dosyasını her zamanki gibi işleyip (8000 Hz, kompresör, filtre, ses düzeyi) TCI üzerinden telsize gönderir;
+a fine audio rilascia la trasmissione e chiude il collegamento.	sesin sonunda göndermeyi bitirir ve bağlantıyı kapatır.
+Con TCI la scheda audio TX MIXER non serve e resta disattivata. In ExpertSDR il TCI deve essere abilitato (Opzioni > TCI) e deve poter comandare la trasmissione. Se la radio non risponde, il motivo compare nella riga di stato e la trasmissione non parte.	TCI ile TX MIXER ses kartı gerekmez ve devre dışı kalır. ExpertSDR'de TCI etkin olmalı (Seçenekler > TCI) ve göndermeyi denetlemesine izin verilmelidir. Telsiz yanıt vermezse nedeni durum satırında görünür ve gönderme başlamaz.
+COLORI	RENKLER
+Il menu Colori, accanto al bottone Help, sceglie lo schema: Chiaro, Notte, Nero, Blu, Viola, Verde. La scelta si applica subito ed e' salvata in WavPTT.ini.	Yardım düğmesinin yanındaki Renkler menüsü renk düzenini seçer: Açık, Gece, Siyah, Mavi, Mor, Yeşil. Seçim hemen uygulanır ve WavPTT.ini dosyasına kaydedilir.
+LINGUA	DİL
+Il menu Lingua, accanto al menu Colori, sceglie la lingua del programma e di questa guida. La scelta si applica subito ed e' salvata in WavPTT.ini.	Renkler menüsünün yanındaki Dil menüsü programın ve bu kılavuzun dilini seçer. Seçim hemen uygulanır ve WavPTT.ini dosyasına kaydedilir.
+DOVE SONO I DATI	VERİLER NEREDE
+Tutto resta nella cartella del programma (su Mac: nella cartella che contiene WavPTT.app):	Her şey programın klasöründe kalır (Mac'te: WavPTT.app dosyasını içeren klasörde):
+impostazioni e memorie	ayarlar ve bellekler
+copie dei file WAV assegnati	atanan WAV dosyalarının kopyaları
+Il programma non scrive nulla in AppData o nelle cartelle di sistema. La cartella deve essere scrivibile: su Mac conviene tenere WavPTT.app in una cartella propria (per esempio Documenti/WavPTT), non in Applicazioni.	Program AppData'ya veya sistem klasörlerine hiçbir şey yazmaz. Klasör yazılabilir olmalıdır: Mac'te WavPTT.app dosyasını Uygulamalar'da değil, kendi klasöründe (örneğin Belgeler/WavPTT) tutmak daha iyidir.
+NOTE	NOTLAR
+Formati accettati: WAV PCM (8/16/24/32 bit) e float, mono o stereo.	Kabul edilen biçimler: WAV PCM (8/16/24/32 bit) ve float, mono veya stereo.
+Se la porta e' occupata da un altro programma, il PTT non si attiva e l'audio non parte: lo vedi scritto nella riga di stato.	Port başka bir program tarafından kullanılıyorsa PTT açılmaz ve ses başlamaz: bunu durum satırında görürsünüz.
+comandi %s+F1..F8 non disponibili su questo computer %s: restano disattivati fino alla chiusura	%s+F1..F8 komutları bu bilgisayarda kullanılamıyor %s: kapanışa kadar devre dışı
+%s bloccati da un altro programma: comandi %s disattivati fino alla chiusura	%s başka bir program tarafından kullanılıyor: %s komutları kapanışa kadar devre dışı
+sistema audio non disponibile: %v	ses sistemi kullanılamıyor: %v
+TX MIXER: scheda audio non trovata - controlla la scelta	TX MIXER: ses kartı bulunamadı - seçimi denetleyin
+sistema audio non disponibile	ses sistemi kullanılamıyor
+la scheda audio non si apre a %d Hz: %v	ses kartı %d Hz ile açılamıyor: %v
+la scheda audio non parte: %v	ses kartı başlamıyor: %v
+la scheda audio non risponde	ses kartı yanıt vermiyor
+nessuna porta COM selezionata	COM portu seçilmedi
+impossibile aprire %s (occupata o inesistente)	%s açılamıyor (meşgul veya yok)
+impossibile attivare la linea su %s	%s üzerindeki hat açılamıyor
+messaggi WAV con PTT	PTT ile WAV mesajları
+Impossibile salvare WavPTT.ini nella cartella del programma: %v	WavPTT.ini program klasörüne kaydedilemiyor: %v
+(scegli)	(seçin)
+%s (non presente)	%s (yok)
+Compressore off	Kompresör kapalı
+Compressore %d dB	Kompresör %d dB
+File WAV...	WAV dosyaları...
+Lingua	Dil
+Colori	Renkler
+Help	Yardım
+Pronto - F1..F8 (%s+F1..F8 da altri programmi), Esc interrompe	Hazır - F1..F8 (%s+F1..F8 başka programlardan), Esc keser
+Memorie WAV (F1 - F8)	WAV bellekleri (F1 - F8)
+Memorie salvate (file copiati nella cartella WAV)	Bellekler kaydedildi (dosyalar WAV klasörüne kopyalandı)
+Errore	Hata
+Scegli il file WAV per F%d	F%d için WAV dosyasını seçin
+File WAV	WAV dosyaları
+F%d: nessun file	F%d: dosya yok
+Ascolto F%d: %s	Dinleniyor F%d: %s
+Chiudi	Kapat
+Pronto - F1..F8 con la finestra attiva, Esc interrompe	Hazır - F1..F8 pencere etkinken, Esc keser
+TCI: impossibile collegarsi a %s (ExpertSDR acceso e TCI abilitato?)	TCI: %s adresine bağlanılamıyor (ExpertSDR açık ve TCI etkin mi?)
+TCI: collegamento chiuso	TCI: bağlantı kapandı
+TCI: invio non riuscito: %v	TCI: gönderilemedi: %v
+TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)	TCI: telsiz ses istemiyor (ExpertSDR'de TCI'nın gönderme izni olmalı)
+TCI: la radio ha smesso di chiedere l'audio	TCI: telsiz ses istemeyi bıraktı
+TCI: collegamento interrotto	TCI: bağlantı kesildi
+Chiaro	Açık
+Notte	Gece
+Nero	Siyah
+Blu	Mavi
+Viola	Mor
+Verde	Yeşil
+Play: ascolto sull'uscita audio predefinita, senza PTT.	Çal: varsayılan ses çıkışında PTT olmadan dinleme.
+(concedi a WavPTT l'accesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilità)	(Sistem Ayarları > Gizlilik ve Güvenlik > Erişilebilirlik bölümünde WavPTT'ye izin verin)
+(servono una sessione X11 e nessun altro programma che li usi)	(X11 oturumu gerekir ve bunları başka bir program kullanmamalıdır)
+(bloccati da un altro programma)	(başka bir program tarafından kullanılıyor)

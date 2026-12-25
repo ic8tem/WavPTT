@@ -1,0 +1,144 @@
+# WavPTT - اردو
+impossibile leggere %s	%s پڑھی نہیں جا سکی
+%s non è un file WAV valido	%s درست WAV فائل نہیں ہے
+%s: formato WAV non riconosciuto	%s: نامعلوم WAV فارمیٹ
+%s non contiene audio	%s میں آڈیو نہیں ہے
+formato WAV non gestito	غیر معاون WAV فارمیٹ
+formato WAV non gestito (tipo %d, %d bit)	غیر معاون WAV فارمیٹ (قسم %d، %d بٹ)
+audio vuoto	خالی آڈیو
+impossibile creare la cartella WAV: %v	WAV فولڈر نہیں بن سکا: %v
+impossibile copiare %s nella cartella WAV	%s کو WAV فولڈر میں نقل نہیں کیا جا سکا
+F%d: nessun file assegnato (usa il bottone File WAV...)	F%d: کوئی فائل مقرر نہیں ("WAV فائلیں..." بٹن استعمال کریں)
+TX in corso - in coda: %d	TX جاری ہے - قطار میں: %d
+PTT %s %s attivo - attesa %d ms	PTT %s %s فعال - انتظار %d ms
+TX  F%d  %s   (%s %s)   in coda: %d	TX  F%d  %s   (%s %s)   قطار میں: %d
+TX - pausa %d ms, poi F%d	TX - وقفہ %d ms، پھر F%d
+Trasmissione interrotta (Esc) - PTT rilasciato	ترسیل روک دی گئی (Esc) - PTT چھوڑ دیا گیا
+Pronto - PTT rilasciato	تیار - PTT چھوڑ دیا گیا
+WavPTT - riproduttore di messaggi WAV con PTT su porta seriale\nper Windows, Mac e Linux	WavPTT - سیریل پورٹ پر PTT کے ساتھ WAV پیغامات چلانے والا پروگرام\nWindows، Mac اور Linux کے لیے
+COME FUNZIONA	یہ کیسے کام کرتا ہے
+Quando premi una memoria (bottoni F1...F8 o tasti F1...F8), il programma:	جب آپ کوئی میموری دباتے ہیں (بٹن F1...F8 یا کلیدیں F1...F8) تو پروگرام:
+apre la porta scelta nel menu PTT (oppure si collega alla radio tramite TCI, vedi sotto);	PTT مینو میں منتخب پورٹ کھولتا ہے (یا TCI کے ذریعے ریڈیو سے جڑتا ہے، نیچے دیکھیں)؛
+porta allo stato alto (attivo) la linea scelta, RTS oppure DTR; l'altra linea resta bassa;	منتخب لائن، RTS یا DTR، کو اونچی (فعال) حالت میں لاتا ہے؛ دوسری لائن نیچی رہتی ہے؛
+attende il Ritardo (ms) impostato (da 0 a 300 ms);	مقررہ تاخیر (ms) کا انتظار کرتا ہے (0 سے 300 ms تک)؛
+riproduce il file WAV della memoria sulla scheda audio TX MIXER;	میموری کی WAV فائل کو ساؤنڈ کارڈ TX MIXER پر چلاتا ہے؛
+a fine file abbassa la linea e chiude la porta.	فائل کے آخر میں لائن نیچے کرتا ہے اور پورٹ بند کرتا ہے۔
+TASTI	کلیدیں
+memoria, con la finestra di WavPTT attiva	میموری، جب WavPTT کی ونڈو فعال ہو
+memoria, anche quando lavori in altri programmi (su Mac: Ctrl+Option+F1...F8)	میموری، دوسرے پروگراموں میں کام کرتے ہوئے بھی (Mac پر: Ctrl+Option+F1...F8)
+interrompe la trasmissione e rilascia il PTT (con la finestra di WavPTT attiva)	ترسیل روکتا ہے اور PTT چھوڑتا ہے (جب WavPTT کی ونڈو فعال ہو)
+Se all'avvio anche una sola combinazione Ctrl+Alt+F1...F8 e' gia' usata da un altro programma, compare un avviso rosso lampeggiante e tutti i comandi Ctrl+Alt restano disattivati fino alla chiusura.	اگر آغاز پر Ctrl+Alt+F1...F8 میں سے ایک بھی امتزاج پہلے سے کسی دوسرے پروگرام کے استعمال میں ہو تو ایک چمکتا ہوا سرخ انتباہ آتا ہے اور تمام Ctrl+Alt احکامات پروگرام بند ہونے تک غیر فعال رہتے ہیں۔
+Mac: i tasti globali richiedono il permesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilita'. Se i tasti F1...F8 comandano luminosita' e volume, premili insieme al tasto fn.	Mac: عالمی کلیدوں کے لیے اجازت درکار ہے: System Settings > Privacy & Security > Accessibility۔ اگر کلیدیں F1...F8 چمک اور آواز کنٹرول کرتی ہیں تو انہیں fn کلید کے ساتھ دبائیں۔
+Linux: i tasti globali funzionano nelle sessioni X11 (non Wayland).	Linux: عالمی کلیدیں X11 سیشن میں کام کرتی ہیں (Wayland میں نہیں)۔
+PIU' MEMORIE IN FILA	یکے بعد دیگرے کئی میموریز
+Se premi altre memorie mentre una sta suonando, vengono messe in coda nell'ordine in cui le premi. Finita una, il programma attende 50 ms e fa partire la successiva, senza rilasciare il PTT. Il PTT si rilascia solo alla fine dell'ultima memoria in coda.	اگر ایک کے چلتے ہوئے آپ دوسری میموریز دبائیں تو وہ دبانے کی ترتیب سے قطار میں لگ جاتی ہیں۔ ایک ختم ہونے پر پروگرام 50 ms انتظار کرتا ہے اور PTT چھوڑے بغیر اگلی شروع کرتا ہے۔ PTT صرف قطار کی آخری میموری کے ختم ہونے پر چھوڑا جاتا ہے۔
+ASSEGNARE I FILE WAV	WAV فائلیں مقرر کرنا
+Il bottone "File WAV..." apre la finestra delle memorie:	"WAV فائلیں..." بٹن میموریز کی ونڈو کھولتا ہے:
+sceglie il file WAV per quella memoria	اس میموری کے لیے WAV فائل منتخب کرتا ہے
+Play	چلائیں
+ascolto di prova sull'uscita audio predefinita del computer, senza attivare il PTT (con filtro, compressore e volume)	کمپیوٹر کے طے شدہ آڈیو آؤٹ پٹ پر آزمائشی سماعت، PTT فعال کیے بغیر (فلٹر، کمپریسر اور آواز کے ساتھ)
+Stop	روکیں
+ferma l'ascolto di prova	آزمائشی سماعت روکتا ہے
+Salva	محفوظ کریں
+copia i file scelti nella sottocartella WAV, accanto al programma, e salva le memorie	منتخب فائلوں کو پروگرام کے ساتھ والے ذیلی فولڈر WAV میں نقل کرتا ہے اور میموریز محفوظ کرتا ہے
+Annulla	منسوخ
+chiude senza salvare	محفوظ کیے بغیر بند کرتا ہے
+AUDIO	آڈیو
+Windows: la scheda audio viene usata tramite il driver MME.	Windows: ساؤنڈ کارڈ MME ڈرائیور کے ذریعے استعمال ہوتا ہے۔
+La scheda viene impegnata sempre a 8000 campioni al secondo (16 bit). I file WAV con frequenza diversa vengono convertiti a 8000 Hz prima di partire; la conversione taglia le frequenze sopra circa 3,8 kHz.	کارڈ ہمیشہ 8000 نمونے فی سیکنڈ (16 بٹ) پر کھولا جاتا ہے۔ مختلف شرح والی WAV فائلیں شروع ہونے سے پہلے 8000 Hz میں تبدیل کی جاتی ہیں؛ تبدیلی تقریباً 3.8 kHz سے اوپر کی فریکوئنسیاں کاٹ دیتی ہے۔
+FILTRO (menu a tendina accanto al cursore del volume)	فلٹر (آواز کے سلائیڈر کے ساتھ ڈراپ ڈاؤن مینو)
+Nessun filtro	کوئی فلٹر نہیں
+audio senza filtro passa banda	بینڈ پاس فلٹر کے بغیر آڈیو
+passa banda per la SSB "normale"	"عام" SSB کے لیے بینڈ پاس
+passa banda piu' stretto, voce piu' penetrante	زیادہ تنگ بینڈ پاس، زیادہ نمایاں آواز
+passa banda ancora piu' stretto, per segnali deboli	اور بھی تنگ بینڈ پاس، کمزور سگنلز کے لیے
+I filtri sono Butterworth del 4 ordine su entrambi i lati.	فلٹر دونوں طرف درجہ 4 کے Butterworth ہیں۔
+COMPRESSORE (menu a tendina: off oppure da 3 a 13 dB, a scatti di 1 dB)	کمپریسر (ڈراپ ڈاؤن مینو: بند یا 3 سے 13 dB، 1 dB کے قدموں میں)
+Con N dB scelti, i picchi piu' forti del messaggio vengono ridotti di N dB (rapporto 2:1, soglia 2N dB sotto il picco, attacco 5 ms, rilascio 150 ms) e poi si recuperano N dB: i picchi restano allo stesso livello, le parti deboli salgono fino a N dB.	N dB منتخب ہونے پر پیغام کی سب سے اونچی چوٹیاں N dB کم کی جاتی ہیں (تناسب 2:1، حد چوٹی سے 2N dB نیچے، اٹیک 5 ms، ریلیز 150 ms) اور پھر N dB واپس بڑھائے جاتے ہیں: چوٹیاں اسی سطح پر رہتی ہیں اور کمزور حصے N dB تک بڑھ جاتے ہیں۔
+SCHEMA DI LAVORAZIONE	پروسیسنگ کی ترتیب
+Conversione a 8000 Hz, compressore, filtro, amplificazione (VOLUME), limitazione dei picchi.	8000 Hz میں تبدیلی، کمپریسر، فلٹر، افزائش (آواز)، چوٹیوں کی حد بندی۔
+IMPOSTAZIONI	ترتیبات
+scheda audio di uscita verso il trasmettitore	ٹرانسمیٹر کی طرف آؤٹ پٹ ساؤنڈ کارڈ
+VOLUME	آواز
+livello del file WAV verso la scheda audio. Il cursore ha andamento logaritmico e a ogni avvio parte dal massimo: a sinistra (0) silenzio, poco dopo il livello originale, a destra il massimo (circa 1000 volte). Vale anche per il Play di prova. Il nuovo livello si applica dalla memoria successiva; se il segnale distorce (suono "rotto"), abbassalo.	ساؤنڈ کارڈ کی طرف WAV فائل کی سطح۔ سلائیڈر لوگارتھمی ہے اور ہر آغاز پر زیادہ سے زیادہ سے شروع ہوتا ہے: بائیں (0) خاموشی، ذرا آگے اصل سطح، دائیں زیادہ سے زیادہ (تقریباً 1000 گنا)۔ یہ آزمائشی سماعت پر بھی لاگو ہے۔ نئی سطح اگلی میموری سے لاگو ہوتی ہے؛ اگر سگنل بگڑ جائے ("پھٹی ہوئی" آواز) تو اسے کم کریں۔
+Filtro	فلٹر
+passa banda sull'audio emesso	نشر ہونے والی آڈیو پر بینڈ پاس
+Compressore	کمپریسر
+compressione sull'audio emesso: off oppure 3...13 dB	نشر ہونے والی آڈیو کی کمپریشن: بند یا 3...13 dB
+porta seriale che comanda il PTT (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)	PTT کو کنٹرول کرنے والا سیریل پورٹ (Windows: COM1...; Mac: /dev/cu.*; Linux: /dev/ttyUSB0...)
+linea della porta usata per il PTT, oppure TCI	PTT کے لیے استعمال ہونے والی پورٹ کی لائن، یا TCI
+Ritardo (ms)	تاخیر (ms)
+attesa tra PTT attivo e inizio dell'audio (0-300)	PTT فعال ہونے اور آڈیو شروع ہونے کے درمیان انتظار (0-300)
+I menu TX MIXER e PTT si aggiornano ogni volta che li apri, quindi un'interfaccia USB collegata dopo l'avvio compare nell'elenco.	TX MIXER اور PTT کے مینو ہر بار کھولنے پر تازہ ہوتے ہیں، اس لیے آغاز کے بعد لگایا گیا USB انٹرفیس فہرست میں آ جاتا ہے۔
+Linux: per usare la porta seriale l'utente deve far parte del gruppo "dialout" (sudo usermod -aG dialout $USER, poi rientrare).	Linux: سیریل پورٹ استعمال کرنے کے لیے صارف کا گروپ "dialout" میں ہونا ضروری ہے (sudo usermod -aG dialout $USER، پھر دوبارہ لاگ اِن کریں)۔
+PTT E AUDIO TRAMITE TCI (SunSDR / ExpertSDR e programmi compatibili)	TCI کے ذریعے PTT اور آڈیو (SunSDR / ExpertSDR اور ہم آہنگ پروگرام)
+Scegli TCI accanto a RTS e DTR: al posto della porta seriale compare l'indirizzo del server TCI, nella forma host:porta.	RTS اور DTR کے ساتھ TCI منتخب کریں: سیریل پورٹ کی جگہ TCI سرور کا پتہ host:port کی شکل میں آتا ہے۔
+127.0.0.1:40001  (valore iniziale)	127.0.0.1:40001  (ابتدائی قدر)
+AetherSDR, Thetis e altri	AetherSDR، Thetis اور دیگر
+di solito porta 50001	عموماً پورٹ 50001
+Se la radio e' su un altro computer, scrivi il suo indirizzo di rete (per esempio 192.168.1.20:40001).	اگر ریڈیو کسی دوسرے کمپیوٹر پر ہے تو اس کا نیٹ ورک پتہ لکھیں (مثلاً 192.168.1.20:40001)۔
+Con TCI il programma:	TCI کے ساتھ پروگرام:
+si collega alla radio e attiva la trasmissione con "trx" e sorgente audio TCI;	ریڈیو سے جڑتا ہے اور "trx" اور آڈیو ماخذ TCI کے ساتھ ترسیل شروع کرتا ہے؛
+attende il Ritardo (ms) mandando silenzio;	خاموشی بھیجتے ہوئے تاخیر (ms) کا انتظار کرتا ہے؛
+manda il file WAV alla radio attraverso il TCI, lavorato come sempre (8000 Hz, compressore, filtro, volume);	WAV فائل TCI کے ذریعے ریڈیو کو بھیجتا ہے، معمول کی پروسیسنگ کے ساتھ (8000 Hz، کمپریسر، فلٹر، آواز)؛
+a fine audio rilascia la trasmissione e chiude il collegamento.	آڈیو کے آخر میں ترسیل ختم کرتا ہے اور رابطہ بند کرتا ہے۔
+Con TCI la scheda audio TX MIXER non serve e resta disattivata. In ExpertSDR il TCI deve essere abilitato (Opzioni > TCI) e deve poter comandare la trasmissione. Se la radio non risponde, il motivo compare nella riga di stato e la trasmissione non parte.	TCI کے ساتھ ساؤنڈ کارڈ TX MIXER کی ضرورت نہیں اور وہ غیر فعال رہتا ہے۔ ExpertSDR میں TCI فعال ہونا چاہیے (Options > TCI) اور اسے ترسیل کنٹرول کرنے کی اجازت ہونی چاہیے۔ اگر ریڈیو جواب نہ دے تو وجہ حالت کی سطر میں آتی ہے اور ترسیل شروع نہیں ہوتی۔
+COLORI	رنگ
+Il menu Colori, accanto al bottone Help, sceglie lo schema: Chiaro, Notte, Nero, Blu, Viola, Verde. La scelta si applica subito ed e' salvata in WavPTT.ini.	مدد بٹن کے ساتھ رنگ مینو رنگوں کی ترتیب منتخب کرتا ہے: روشن، رات، سیاہ، نیلا، جامنی، سبز۔ انتخاب فوراً لاگو ہوتا ہے اور WavPTT.ini میں محفوظ ہو جاتا ہے۔
+LINGUA	زبان
+Il menu Lingua, accanto al menu Colori, sceglie la lingua del programma e di questa guida. La scelta si applica subito ed e' salvata in WavPTT.ini.	رنگ مینو کے ساتھ زبان مینو پروگرام اور اس رہنما کی زبان منتخب کرتا ہے۔ انتخاب فوراً لاگو ہوتا ہے اور WavPTT.ini میں محفوظ ہو جاتا ہے۔
+DOVE SONO I DATI	ڈیٹا کہاں ہے
+Tutto resta nella cartella del programma (su Mac: nella cartella che contiene WavPTT.app):	سب کچھ پروگرام کے فولڈر میں رہتا ہے (Mac پر: اس فولڈر میں جس میں WavPTT.app ہے):
+impostazioni e memorie	ترتیبات اور میموریز
+copie dei file WAV assegnati	مقرر کردہ WAV فائلوں کی نقول
+Il programma non scrive nulla in AppData o nelle cartelle di sistema. La cartella deve essere scrivibile: su Mac conviene tenere WavPTT.app in una cartella propria (per esempio Documenti/WavPTT), non in Applicazioni.	پروگرام AppData یا سسٹم فولڈروں میں کچھ نہیں لکھتا۔ فولڈر میں لکھنے کی اجازت ہونی چاہیے: Mac پر بہتر ہے کہ WavPTT.app کو اس کے اپنے فولڈر میں رکھیں (مثلاً Documents/WavPTT)، نہ کہ Applications میں۔
+NOTE	نوٹس
+Formati accettati: WAV PCM (8/16/24/32 bit) e float, mono o stereo.	قابلِ قبول فارمیٹ: WAV PCM (8/16/24/32 بٹ) اور float، مونو یا سٹیریو۔
+Se la porta e' occupata da un altro programma, il PTT non si attiva e l'audio non parte: lo vedi scritto nella riga di stato.	اگر پورٹ کسی دوسرے پروگرام کے استعمال میں ہو تو PTT فعال نہیں ہوتا اور آڈیو شروع نہیں ہوتی: یہ حالت کی سطر میں لکھا نظر آتا ہے۔
+comandi %s+F1..F8 non disponibili su questo computer %s: restano disattivati fino alla chiusura	احکامات %s+F1..F8 اس کمپیوٹر پر دستیاب نہیں %s: پروگرام بند ہونے تک غیر فعال
+%s bloccati da un altro programma: comandi %s disattivati fino alla chiusura	%s دوسرے پروگرام کے استعمال میں: احکامات %s پروگرام بند ہونے تک غیر فعال
+sistema audio non disponibile: %v	آڈیو سسٹم دستیاب نہیں: %v
+TX MIXER: scheda audio non trovata - controlla la scelta	TX MIXER: ساؤنڈ کارڈ نہیں ملا - انتخاب چیک کریں
+sistema audio non disponibile	آڈیو سسٹم دستیاب نہیں
+la scheda audio non si apre a %d Hz: %v	ساؤنڈ کارڈ %d Hz پر نہیں کھلتا: %v
+la scheda audio non parte: %v	ساؤنڈ کارڈ شروع نہیں ہوتا: %v
+la scheda audio non risponde	ساؤنڈ کارڈ جواب نہیں دے رہا
+nessuna porta COM selezionata	کوئی COM پورٹ منتخب نہیں
+impossibile aprire %s (occupata o inesistente)	%s نہیں کھل سکا (مصروف ہے یا موجود نہیں)
+impossibile attivare la linea su %s	%s پر لائن فعال نہیں ہو سکی
+messaggi WAV con PTT	PTT کے ساتھ WAV پیغامات
+Impossibile salvare WavPTT.ini nella cartella del programma: %v	WavPTT.ini پروگرام کے فولڈر میں محفوظ نہیں ہو سکی: %v
+(scegli)	(منتخب کریں)
+%s (non presente)	%s (موجود نہیں)
+Compressore off	کمپریسر بند
+Compressore %d dB	کمپریسر %d dB
+File WAV...	WAV فائلیں...
+Lingua	زبان
+Colori	رنگ
+Help	مدد
+Pronto - F1..F8 (%s+F1..F8 da altri programmi), Esc interrompe	تیار - F1..F8 (دوسرے پروگراموں سے %s+F1..F8)، Esc روکتا ہے
+Memorie WAV (F1 - F8)	WAV میموریز (F1 - F8)
+Memorie salvate (file copiati nella cartella WAV)	میموریز محفوظ ہو گئیں (فائلیں WAV فولڈر میں نقل ہو گئیں)
+Errore	خرابی
+Scegli il file WAV per F%d	F%d کے لیے WAV فائل منتخب کریں
+File WAV	WAV فائلیں
+F%d: nessun file	F%d: کوئی فائل نہیں
+Ascolto F%d: %s	سماعت F%d: %s
+Chiudi	بند کریں
+Pronto - F1..F8 con la finestra attiva, Esc interrompe	تیار - F1..F8 جب ونڈو فعال ہو، Esc روکتا ہے
+TCI: impossibile collegarsi a %s (ExpertSDR acceso e TCI abilitato?)	TCI: %s سے رابطہ نہیں ہو سکا (کیا ExpertSDR چل رہا ہے اور TCI فعال ہے؟)
+TCI: collegamento chiuso	TCI: رابطہ بند ہو گیا
+TCI: invio non riuscito: %v	TCI: بھیجنا ناکام: %v
+TCI: la radio non chiede l'audio (in ExpertSDR il TCI deve poter trasmettere)	TCI: ریڈیو آڈیو نہیں مانگ رہا (ExpertSDR میں TCI کو نشر کرنے کی اجازت ہونی چاہیے)
+TCI: la radio ha smesso di chiedere l'audio	TCI: ریڈیو نے آڈیو مانگنا بند کر دیا
+TCI: collegamento interrotto	TCI: رابطہ منقطع ہو گیا
+Chiaro	روشن
+Notte	رات
+Nero	سیاہ
+Blu	نیلا
+Viola	جامنی
+Verde	سبز
+Play: ascolto sull'uscita audio predefinita, senza PTT.	چلائیں: طے شدہ آڈیو آؤٹ پٹ پر سماعت، PTT کے بغیر۔
+(concedi a WavPTT l'accesso in Impostazioni di Sistema > Privacy e sicurezza > Accessibilità)	(WavPTT کو اجازت دیں: System Settings > Privacy & Security > Accessibility)
+(servono una sessione X11 e nessun altro programma che li usi)	(X11 سیشن درکار ہے اور کوئی دوسرا پروگرام انہیں استعمال نہ کر رہا ہو)
+(bloccati da un altro programma)	(دوسرے پروگرام کے استعمال میں)
